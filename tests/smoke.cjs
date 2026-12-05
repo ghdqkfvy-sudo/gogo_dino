@@ -526,6 +526,36 @@ function check(cond, msg){
   check(lines.a >= 5 && lines.b >= 5 && lines.uniq && lines.intro === '안녕! 나는 율이야|안녕, 나는 온이야|안녕! 나는 렉스야', '율·온 대사가 각각 5개 이상, 첫 줄은 자기소개 (' + lines.intro + ')');
   check(vickyV.pitch > rexV.pitch && amberV.pitch > ankiV.pitch && yulV.pitch > rexV.pitch, '여성/아이 캐릭터는 더 높은 목소리');
 
+  console.log('김율·김온 이름 쓰기');
+  await page.evaluate(()=>{ ns.settings.micMode = 'off'; ns.settings.hangulSet = 'syllable'; openStudy('hangul'); });
+  await page.waitForSelector('#nsQuickSets .ns-quick-btn');
+  check(await page.locator('#nsQuickSets .ns-quick-btn').count() === 3, '한글공부에 가나다·김율·김온 바로가기 버튼');
+  await page.click('#nsQuickSets .ns-quick-btn[data-set="name_yul"]');
+  const yul = await page.evaluate(()=>{
+    const subj = STUDY_SUBJECTS.hangul, items = subj.keys().map(k=> subj.item(k));
+    const inside = items.every(it=> it.strokes.length >= 4 && it.strokes.every(st=> st.pts.every(([x,y])=> x >= 0 && x <= 300 && y >= 0 && y <= 420)));
+    return { glyphs: items.map(it=> it.glyph).join(''), key: nsRecordKey(), target: nsSessionTarget(), demo: items.every(it=> !it.noDemo && !it.useFontGuide), inside,
+      active: document.querySelector('#nsQuickSets .ns-quick-btn.active').dataset.set, shown: document.querySelector('.ns-number-display').textContent.trim(), speak: subj.item(1).speakText };
+  });
+  check(yul.glyphs === '김율' && yul.key === 'hangul_name_yul' && yul.target === 2 && yul.active === 'name_yul' && yul.shown === '김', `김율 이름 쓰기 (${yul.glyphs}, ${yul.key}, ${yul.speak})`);
+  check(yul.demo && yul.inside, '이름 글자도 획순이 있어 쓰는 법 애니메이션이 나옴(받침 글자 조합)');
+  await page.click('#nsToDemo');
+  await page.waitForTimeout(200);
+  check(await page.locator('#nsDemoCanvas').count() === 1, '이름 글자에서 쓰는 법 보기 화면');
+  await page.click('#nsToTrace');
+  await page.waitForFunction(()=> ns._traceMask && ns._traceMask.length > 0);
+  await page.evaluate(()=>{ const c=document.getElementById('nsDrawCanvas'); const x=c.getContext('2d'); x.lineWidth=22; x.lineCap='round'; x.strokeStyle='#f00'; nsGetStrokes().forEach(p=>{ x.beginPath(); x.moveTo(p[0][0],p[0][1]); p.forEach(q=>x.lineTo(q[0],q[1])); x.stroke(); }); });
+  await page.click('#nsCheckTrace');
+  check(await page.evaluate(()=> ns.traceRound) === 1, '김 글자를 획순대로 따라 쓰면 통과');
+  await page.click('#nsQuickSets .ns-quick-btn[data-set="name_on"]');
+  const on = await page.evaluate(()=>({ glyphs: STUDY_SUBJECTS.hangul.keys().map(k=> STUDY_SUBJECTS.hangul.item(k).glyph).join(''), key: nsRecordKey(), saved: JSON.parse(localStorage.getItem('gogodino_numstudy_v1')).settings.hangulSet }));
+  check(on.glyphs === '김온' && on.key === 'hangul_name_on' && on.saved === 'name_on', '김온 바로가기로 바꾸고 다음에도 기억');
+  const comp = await page.evaluate(()=> ['가','학','꿈','왜','값'].map(ch=> ch + ':' + (nsComposeSyllableStrokes(ch) ? nsComposeSyllableStrokes(ch).length : 'X')).join(' '));
+  check(comp === '가:3 학:6 꿈:X 왜:X 값:X', '받침 글자 조합: 겹자음·겹모음은 글꼴 안내선으로 대신 (' + comp + ')');
+  await page.evaluate(()=>{ exitNumberStudy(); openStudy('number'); });
+  check(await page.evaluate(()=> document.getElementById('nsQuickSets').hidden), '숫자공부에는 이름 바로가기가 안 보임');
+  await page.evaluate(()=>{ exitNumberStudy(); ns.settings.hangulSet = 'syllable'; nsSaveSettings(); });
+
   console.log('안드로이드 음성(가짜 엔진): 친구마다 다른 음성 / 끊긴 말 다시 안 함');
   const tts = await page.evaluate(async ()=>{
     const tick = ()=> new Promise(r=> setTimeout(r, 15));
