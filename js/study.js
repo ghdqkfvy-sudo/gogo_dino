@@ -232,10 +232,16 @@ Object.entries(HANGUL_VOWEL_SETS).forEach(([key, v])=>{
     strokes: nsSyllableStrokes(c.strokes, v.vowel),
   }));
 });
-// 내 이름 쓰기: 보호자가 설정에 적어둔 이름의 한글 글자들(받침 있는 글자도 가능).
-function nsNameChars(){
-  return Array.from(String(ns.settings.childName || '')).filter(ch=>{ const c = ch.charCodeAt(0); return c >= 0xAC00 && c <= 0xD7A3; }).slice(0, 5);
+// 이름 쓰기: 미리 정해 둔 이름(김율·김온)과, 보호자가 설정에 적는 "내 이름"(받침 있는 글자도 가능).
+const NS_PRESET_NAMES = { name_yul: '김율', name_on: '김온' };
+function nsNameText(set){
+  set = set || ns.settings.hangulSet;
+  return NS_PRESET_NAMES[set] || (set === 'name' ? String(ns.settings.childName || '') : '');
 }
+function nsNameChars(set){
+  return Array.from(nsNameText(set)).filter(ch=>{ const c = ch.charCodeAt(0); return c >= 0xAC00 && c <= 0xD7A3; }).slice(0, 5);
+}
+function nsIsNameSet(set){ return set === 'name' || !!NS_PRESET_NAMES[set]; }
 // 한글 모음 10개(ㅏ~ㅣ). 획순은 국어 교과서 순서: 세로획 모음(ㅏ ㅑ ㅣ)은 세로획 먼저,
 // ㅓ ㅕ는 짧은 가로획 먼저, ㅗ ㅛ는 짧은 세로획 먼저 긋고 긴 가로획, ㅜ ㅠ는 긴 가로획 먼저.
 const HANGUL_VOWEL_ITEMS = [
@@ -251,11 +257,52 @@ const HANGUL_VOWEL_ITEMS = [
   { glyph:'ㅣ', name:'이', word:'이빨', emoji:'🦷', strokes:[ L([150,90],[150,330]) ] },
 ];
 
-// 한글공부에서 배울 글자 묶음: syllable(가나다라, 기본) / consonant(ㄱㄴㄷ) / vowel(ㅏㅑㅓ)
+// ---- 받침 있는 글자의 획순 만들기 ----
+// 완성형 글자(예: 김)를 초성·중성·종성(ㄱ+ㅣ+ㅁ)으로 나눈 뒤, 이미 있는 자모 획 데이터를 글자 안의
+// 각 자리(왼쪽 위/오른쪽/아래 등)에 맞게 줄여 배치합니다. 쓰는 순서는 초성 → 중성 → 종성입니다.
+// 겹자음(ㄲ·ㄳ 등)이나 겹모음(ㅐ·ㅘ 등)처럼 획 데이터가 없는 글자는 null → 글꼴 안내선으로 대신합니다.
+const NS_CHOSEONG = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const NS_JUNGSEONG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+const NS_JONGSEONG = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
+const NS_VERTICAL_VOWELS = 'ㅏㅑㅓㅕㅣ', NS_HORIZONTAL_VOWELS = 'ㅗㅛㅜㅠㅡ';
+// 글자 안 자리(300x420 캔버스 기준 [왼쪽, 위, 오른쪽, 아래])
+const NS_SYLLABLE_BOXES = {
+  vertical:        { initial:[45, 90, 170, 330], vowel:[185, 70, 265, 350] },
+  verticalFinal:   { initial:[45, 62, 165, 212], vowel:[182, 52, 258, 238], final:[70, 258, 232, 368] },
+  horizontal:      { initial:[85, 62, 215, 200], vowel:[45, 215, 255, 322] },
+  horizontalFinal: { initial:[95, 46, 205, 140], vowel:[45, 152, 255, 238], final:[75, 258, 225, 368] },
+};
+function nsJamoStrokes(ch){
+  const c = HANGUL_ITEMS.find(it=> it.glyph === ch) || HANGUL_VOWEL_ITEMS.find(it=> it.glyph === ch);
+  return c ? c.strokes : null;
+}
+// 자모 획들을 상자 안에 맞춰 옮깁니다(가로나 세로 폭이 0인 획, 예: ㅣ·ㅡ는 상자 가운데에 둠).
+function nsFitStrokes(strokes, box){
+  const pts = strokes.flatMap(st=> st.pts);
+  const xs = pts.map(p=>p[0]), ys = pts.map(p=>p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const [bx0, by0, bx1, by1] = box;
+  const mapX = x1 - x0 < 1 ? ()=> (bx0 + bx1) / 2 : (x)=> bx0 + (x - x0) / (x1 - x0) * (bx1 - bx0);
+  const mapY = y1 - y0 < 1 ? ()=> (by0 + by1) / 2 : (y)=> by0 + (y - y0) / (y1 - y0) * (by1 - by0);
+  return strokes.map(st=> ({ kind: st.kind, pts: st.pts.map(([x, y])=> [mapX(x), mapY(y)]) }));
+}
+function nsComposeSyllableStrokes(ch){
+  const code = ch.charCodeAt(0) - 0xAC00;
+  if(code < 0 || code > 11171) return null;
+  const ini = NS_CHOSEONG[Math.floor(code / 588)], med = NS_JUNGSEONG[Math.floor((code % 588) / 28)], fin = NS_JONGSEONG[code % 28].trim();
+  const vertical = NS_VERTICAL_VOWELS.includes(med), horizontal = NS_HORIZONTAL_VOWELS.includes(med);
+  if(!vertical && !horizontal) return null;
+  const iniS = nsJamoStrokes(ini), medS = nsJamoStrokes(med), finS = fin ? nsJamoStrokes(fin) : [];
+  if(!iniS || !medS || !finS) return null;
+  const boxes = NS_SYLLABLE_BOXES[(vertical ? 'vertical' : 'horizontal') + (fin ? 'Final' : '')];
+  return nsFitStrokes(iniS, boxes.initial).concat(nsFitStrokes(medS, boxes.vowel), fin ? nsFitStrokes(finS, boxes.final) : []);
+}
+
+// 한글공부에서 배울 글자 묶음: syllable(가나다라, 기본) / consonant(ㄱㄴㄷ) / vowel(ㅏㅑㅓ) / 이름(김율·김온·내 이름)
 function nsHangulSet(){
   const v = ns.settings.hangulSet;
   if(v === 'consonant' || v === 'vowel' || HANGUL_VOWEL_SETS[v]) return v;
-  if(v === 'name' && nsNameChars().length) return 'name';
+  if(nsIsNameSet(v) && nsNameChars(v).length) return v;
   return 'syllable';
 }
 function nsHangulJamoItems(){ return nsHangulSet() === 'vowel' ? HANGUL_VOWEL_ITEMS : HANGUL_ITEMS; }
@@ -267,6 +314,7 @@ function nsRecordKey(){
   if(set === 'consonant') return 'hangul';
   if(set === 'vowel') return 'hangul_vowel';
   if(set === 'name') return 'hangul_name';
+  if(NS_PRESET_NAMES[set]) return 'hangul_' + set;
   return set === 'syllable' ? 'hangul_syllable' : 'hangul_' + set;
 }
 
@@ -306,22 +354,27 @@ const STUDY_SUBJECTS = {
     title:'가나다 한글공부',
     keys(){
       const set = nsHangulSet();
-      if(set === 'name') return nsNameChars().map((_,i)=>i);
+      if(nsIsNameSet(set)) return nsNameChars().map((_,i)=>i);
       return (set === 'vowel' ? HANGUL_VOWEL_ITEMS : HANGUL_ITEMS).map((_,i)=>i);
     },
     // 묶음을 두 번에 나눠 배움(가나다/자음 14개 → 7개씩, 모음 10개 → 5개씩. 순서 모드는 다음에 이어서)
-    target(){ return nsHangulSet() === 'name' ? this.keys().length : Math.ceil(this.keys().length / 2); },
+    target(){ return nsIsNameSet(nsHangulSet()) ? this.keys().length : Math.ceil(this.keys().length / 2); },
     item(i){
       const set = nsHangulSet();
-      if(set === 'name'){
-        // 이름 글자는 획순 데이터가 없어서 글꼴 모양을 안내선으로 쓰고, 쓰는 법 애니메이션은 건너뜁니다.
-        const ch = nsNameChars()[i] || nsNameChars()[0];
-        return {
-          glyph: ch, useFontGuide: true, noDemo: true,
-          chips: [`<span class="ns-name-chip">${escapeHtml(ch)}</span>`, `<span class="ns-name-chip alt">✍️ ${escapeHtml(nsNameChars().join(''))}</span>`],
-          speakText: `${ch}. 내 이름 ${nsNameChars().join('')}의 ${ch}${nsCopula(ch)}.`, speakLang:'ko-KR',
-          promptWord: ch, strokes: [],
+      if(nsIsNameSet(set)){
+        // 이름 글자: 자모 획을 조합해 획순(쓰는 법 애니메이션)을 만듭니다. 조합할 수 없는 글자
+        // (겹자음·겹모음)만 글꼴 모양을 안내선으로 쓰고 쓰는 법 애니메이션은 건너뜁니다.
+        const chars = nsNameChars(), ch = chars[i] || chars[0], full = chars.join('');
+        const composed = nsComposeSyllableStrokes(ch);
+        const who = NS_PRESET_NAMES[set] ? full.slice(1) : '';   // 김율 → "율이", 김온 → "온이"
+        const base = {
+          glyph: ch,
+          chips: [`<span class="ns-name-chip">${escapeHtml(ch)}</span>`, `<span class="ns-name-chip alt">✍️ ${escapeHtml(full)}</span>`],
+          speakText: who ? `${ch}. ${who}${nsHasBatchim(who) ? '이' : ''} 이름 ${full}의 ${ch}${nsCopula(ch)}.` : `${ch}. 내 이름 ${full}의 ${ch}${nsCopula(ch)}.`,
+          speakLang:'ko-KR', promptWord: ch,
         };
+        return composed ? Object.assign(base, { strokes: composed, demoWidth: 9, guideWidth: 24 })
+                        : Object.assign(base, { useFontGuide: true, noDemo: true, strokes: [] });
       }
       if(HANGUL_VOWEL_SETS[set]){
         const sy = HANGUL_VARIANT_ITEMS[set][i];
@@ -495,6 +548,33 @@ function renderNsStickers(){
   }).join('');
 }
 
+// 한글공부 화면의 바로가기: 가나다 / 김율 / 김온 이름 쓰기를 설정 창 없이 바로 바꿉니다.
+const NS_QUICK_SETS = [ ['syllable', '가나다'], ['name_yul', '✍️ 김율'], ['name_on', '✍️ 김온'] ];
+function renderNsQuickSets(){
+  const row = document.getElementById('nsQuickSets');
+  if(!row) return;
+  if(ns.subject !== 'hangul'){ row.hidden = true; row.innerHTML = ''; return; }
+  row.hidden = false;
+  const cur = nsHangulSet();
+  row.innerHTML = NS_QUICK_SETS.map(([k, label])=> `<button class="ns-quick-btn${cur === k ? ' active' : ''}" data-set="${k}" aria-pressed="${cur === k}">${label}</button>`).join('');
+  row.querySelectorAll('.ns-quick-btn').forEach(b=> b.addEventListener('click', ()=> nsSwitchHangulSet(b.dataset.set)));
+}
+function nsSwitchHangulSet(set){
+  if(nsHangulSet() === set) return;
+  ns.settings.hangulSet = set;
+  nsSaveSettings();
+  nsStrokePathCache.clear();
+  const last = nsRecords.last[nsRecordKey()];
+  ns.current = (last === undefined) ? null : last;
+  ns.session = { completed:0 };
+  playChime('pop');
+  if(NS_PRESET_NAMES[set]) speak(`${NS_PRESET_NAMES[set]} 이름 쓰기`);
+  else speak('가나다 글자 쓰기');
+  updateNsProgress();
+  renderNsStickers();
+  renderNsQuickSets();
+  nsNextNumber();
+}
 function openStudy(subject){
   ns.subject = STUDY_SUBJECTS[subject] ? subject : 'number';
   ns.session = { completed:0 };
@@ -506,6 +586,7 @@ function openStudy(subject){
   document.getElementById('nsTitle').textContent = nsSubject().title;
   updateNsProgress();
   renderNsStickers();
+  renderNsQuickSets();
   go('screen-numstudy');
   nsNextNumber();
 }
@@ -1333,7 +1414,8 @@ function openNumStudySettings(){
         <label class="ns-settings-toggle"><input type="radio" name="nsHangulSet" value="consonant" ${hset==='consonant'?'checked':''}> ㄱ ㄴ ㄷ ㄹ (자음)</label>
         <label class="ns-settings-toggle"><input type="radio" name="nsHangulSet" value="vowel" ${hset==='vowel'?'checked':''}> ㅏ ㅑ ㅓ ㅕ (모음)</label>
         ${Object.entries(HANGUL_VOWEL_SETS).map(([k,v])=>`<label class="ns-settings-toggle"><input type="radio" name="nsHangulSet" value="${k}" ${hset===k?'checked':''}> ${v.label} (글자)</label>`).join('')}
-        <label class="ns-settings-toggle"><input type="radio" name="nsHangulSet" value="name" ${hset==='name'?'checked':''}> 내 이름 쓰기</label>
+        ${Object.entries(NS_PRESET_NAMES).map(([k, nm])=>`<label class="ns-settings-toggle"><input type="radio" name="nsHangulSet" value="${k}" ${hset===k?'checked':''}> ✍️ ${nm} 이름 쓰기</label>`).join('')}
+        <label class="ns-settings-toggle"><input type="radio" name="nsHangulSet" value="name" ${hset==='name'?'checked':''}> 다른 이름 쓰기</label>
         <input type="text" id="nsChildName" class="ns-name-input" maxlength="5" placeholder="아이 이름 (한글)" value="${escapeHtml(ns.settings.childName || '')}" aria-label="아이 이름">
       </div>` : ''}
       ${isEnglish ? `
@@ -1386,7 +1468,7 @@ function openNumStudySettings(){
       const quizInput = document.getElementById('nsQuizToggle');
       ns.settings.quiz = quizInput ? quizInput.checked : true;
       nsSaveSettings();
-      const nameEdited = isHangul && nsHangulSet() === 'name';
+      const nameEdited = isHangul && nsHangulSet() === 'name';   // 직접 적는 이름은 바뀌었을 수 있으니 처음부터
       if(nsRecordKey() !== prevKey || nameEdited){
         // 글자 묶음을 바꾸면 그 묶음에서 지난번에 배운 다음 글자부터 새로 시작합니다.
         nsStrokePathCache.clear();
@@ -1397,6 +1479,7 @@ function openNumStudySettings(){
       }
       updateNsProgress();
       renderNsStickers();
+      renderNsQuickSets();
       toast('설정을 저장했어요!');
     },
     { wide:true, vertical:false }
@@ -1598,7 +1681,7 @@ function openParentHelp(){
         <div>🥚 트랙에서 모은 알과 공부로 받은 알은 홈 화면 🥚 알 가게에서 특별한 붓·소품을 여는 데 써요.</div>
         <div>🏁 트랙은 깃발까지 가는 코스(별 1~3개)와 끝없이 달리기를 고를 수 있어요.</div>
         <div>📷 색칠하기 맨 아래 "내 그림 불러오기"로 직접 그린 선 그림이나 도안 사진을 넣을 수 있어요.</div>
-        <div>📚 공부모드는 정해진 개수를 끝내면 고고다이노 영상이 나와요(영상을 볼 수 없으면 알 선물). ⚙️ 설정에서 숫자 0~20, 거·고·구 글자, 영어 소문자, 내 이름 쓰기, 퀴즈를 고를 수 있어요.</div>
+        <div>📚 공부모드는 정해진 개수를 끝내면 고고다이노 영상이 나와요(영상을 볼 수 없으면 알 선물). ⚙️ 설정에서 숫자 0~20, 거·고·구 글자, 영어 소문자, 이름 쓰기, 퀴즈를 고를 수 있어요. 한글공부 화면 위의 ✍️ 김율 / ✍️ 김온 버튼으로 이름 쓰기를 바로 시작해요.</div>
         <div>💾 그림은 이 기기 안에만 저장돼요 (${usage}). 📤 버튼으로 사진/공유로 내보낼 수 있어요.</div>
       </div>
       <div style="display:flex; flex-direction:column; gap:6px; margin-top:12px; font-size:14px;">
