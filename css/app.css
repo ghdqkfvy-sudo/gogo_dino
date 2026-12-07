@@ -892,3 +892,13 @@ button.pill:disabled{opacity:.4; cursor:default;}
 .ns-quick-btn{border:none; border-radius:999px; padding:10px 18px; font-family:'Jua'; font-size:17px; cursor:pointer;
   background:var(--surface); color:var(--ink); box-shadow:var(--shadow-sm);}
 .ns-quick-btn.active{background:var(--c-han, #a56df0); color:#fff; box-shadow:0 0 0 3px #fff, 0 0 0 5px #a56df0;}
+
+/* 공부 설정: 처음부터 다시 / 스티커 지우기 */
+.ns-restart-row{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px;}
+.ns-restart-row .pill{font-size:14px; padding:11px 14px;}
+/* 마이크 확인 전 잠긴 쓰기 칸: 흐리게 + 누르면 이유 안내 */
+.ns-trace-wrap.gated canvas{opacity:.35;}
+.ns-gate-cover{position:absolute; inset:0; z-index:6; display:flex; align-items:center; justify-content:center; border-radius:16px; cursor:pointer;}
+.ns-gate-cover span{background:rgba(46,35,80,.82); color:#fff; font-family:'Jua'; font-size:16px; padding:10px 16px; border-radius:999px; opacity:0; transition:opacity .2s;}
+.ns-gate-cover.nudge span{opacity:1; animation:propShake .5s ease-in-out;}
+.pill.nudge{animation:propBoing .6s cubic-bezier(.3,1.6,.5,1) 2;}

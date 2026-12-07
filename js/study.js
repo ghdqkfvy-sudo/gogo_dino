@@ -578,9 +578,9 @@ function nsSwitchHangulSet(set){
 function openStudy(subject){
   ns.subject = STUDY_SUBJECTS[subject] ? subject : 'number';
   ns.session = { completed:0 };
-  // 순서 모드는 지난번에 배운 다음 글자부터 이어서 시작합니다.
+  // 순서 모드는 지난번에 배운 다음 글자부터 이어서 시작합니다("항상 처음부터"면 첫 글자부터).
   const last = nsRecords.last[nsRecordKey()];
-  ns.current = (last === undefined) ? null : last;
+  ns.current = (last === undefined || ns.settings.mode === 'sequential_fresh') ? null : last;
   ns._noiseFloorCached = null; // 새 학습 세션을 시작할 때마다 그 자리의 소음을 다시 잽니다
   nsRollPromptMajority(); // 이번 세션에서 "하나/둘..."과 "일/이..." 중 어느 쪽을 더 자주 들려줄지 무작위로 정함
   document.getElementById('nsTitle').textContent = nsSubject().title;
@@ -615,7 +615,7 @@ function updateNsProgress(){
 
 function nsPickNumber(){
   const keys = nsSubject().keys();
-  if(ns.settings.mode === 'sequential'){
+  if(ns.settings.mode === 'sequential' || ns.settings.mode === 'sequential_fresh'){
     // 순서 모드: 차례로 나오고, 끝까지 가면 다시 처음부터.
     const idx = keys.indexOf(ns.current);
     if(idx < 0 || idx >= keys.length-1) return keys[0];
@@ -1025,7 +1025,8 @@ function nsRenderTraceStage(){
       <button class="pill alt ns-big-btn" id="nsMicBtn">🎙️ 말하기 시작</button>
       <div class="ns-mic-hint" id="nsMicHint"></div>
     </div>` : ''}
-    <div class="ns-trace-wrap" id="nsTraceWrap" style="${gateOn?'opacity:.35; pointer-events:none;':''}">
+    <div class="ns-trace-wrap${gateOn ? ' gated' : ''}" id="nsTraceWrap">
+      ${gateOn ? '<div class="ns-gate-cover" id="nsGateCover" role="button" aria-label="먼저 말하기를 눌러요"><span>🎙️ 먼저 말하기를 눌러요</span></div>' : ''}
       <canvas id="nsGuideCanvas" width="${NS_DEMO_CANVAS_W}" height="${NS_DEMO_CANVAS_H}"></canvas>
       <canvas id="nsDrawCanvas" width="${NS_DEMO_CANVAS_W}" height="${NS_DEMO_CANVAS_H}"></canvas>
       <canvas id="nsTraceDemoCanvas" width="${NS_DEMO_CANVAS_W}" height="${NS_DEMO_CANVAS_H}" style="position:absolute; top:0; left:0; opacity:0; pointer-events:none; transition:opacity .2s;"></canvas>
@@ -1181,6 +1182,15 @@ function nsWireTraceStage(){
   if(nsMicGateActive()){
     const micBtn = document.getElementById('nsMicBtn');
     if(micBtn) micBtn.addEventListener('click', nsStartMicCheck);
+    // 잠긴(흐린) 쓰기 칸을 누르면 왜 안 써지는지 알려주고 마이크 버튼을 통통 튀게 합니다.
+    const cover = document.getElementById('nsGateCover');
+    if(cover) cover.addEventListener('pointerdown', (e)=>{
+      e.preventDefault();
+      const mb = document.getElementById('nsMicBtn');
+      if(mb){ mb.classList.remove('nudge'); void mb.offsetWidth; mb.classList.add('nudge'); }
+      cover.classList.remove('nudge'); void cover.offsetWidth; cover.classList.add('nudge');
+      speak('먼저 말하기 버튼을 눌러요');
+    });
     const repeatBtn = document.getElementById('nsRepeatPrompt');
     if(repeatBtn) repeatBtn.addEventListener('click', nsSpeakTracePrompt);
     // 글을 못 읽는 아이를 위해 이 단계에 들어오면 안내 음성을 자동으로 한 번 들려줍니다.
@@ -1304,7 +1314,9 @@ function nsStartMicCheck(){
 function nsUnlockTrace(){
   const wrap = document.getElementById('nsTraceWrap');
   const gate = document.getElementById('nsMicGate');
-  if(wrap){ wrap.style.opacity = ''; wrap.style.pointerEvents = ''; }
+  if(wrap){ wrap.classList.remove('gated'); wrap.style.opacity = ''; wrap.style.pointerEvents = ''; }
+  const cover = document.getElementById('nsGateCover');
+  if(cover) cover.remove();
   if(gate){ gate.style.display = 'none'; }
 }
 function nsStopMic(){
@@ -1388,17 +1400,37 @@ function nsWireStage(stage){
 }
 
 // ---------------- 설정(범위 · 순서 · 마이크 확인) ----------------
+// 지금 과목(묶음)을 첫 글자부터 다시 시작합니다. clearStickers면 별 스티커(배운 기록)도 지웁니다.
+function nsRestartFromBeginning(clearStickers){
+  const key = nsRecordKey();
+  delete nsRecords.last[key];
+  if(clearStickers) nsRecords[key] = {};
+  nsSaveRecords();
+  nsStrokePathCache.clear();
+  ns.current = null;
+  ns.session = { completed:0 };
+  updateNsProgress();
+  renderNsStickers();
+  playChime('pop');
+  speak('처음부터 다시 해요');
+  nsNextNumber();
+}
 function openNumStudySettings(){
   const rangeOptions = (selected)=> Array.from({length:NS_NUMBER_MAX+1},(_,i)=>`<option value="${i}" ${i===selected?'selected':''}>${i}</option>`).join('');
-  const mode = ns.settings.mode === 'random' ? 'random' : 'sequential';
+  const mode = ['random','sequential_fresh'].includes(ns.settings.mode) ? ns.settings.mode : 'sequential';
+  const prevRange = [ns.settings.rangeMin, ns.settings.rangeMax];
   const mic = ['every','once','off'].includes(ns.settings.micMode) ? ns.settings.micMode : 'every';
   const isNumber = ns.subject === 'number';
   const isHangul = ns.subject === 'hangul';
   const isEnglish = ns.subject === 'english';
   const prevKey = nsRecordKey();
   const hset = nsHangulSet();
-  showChoiceDialog(`
+  const dlg = showChoiceDialog(`
       <div>⚙️ ${nsSubject().title.replace(/^\S+\s/,'')} 설정</div>
+      <div class="ns-restart-row">
+        <button class="pill alt" id="nsRestartBtn" type="button">🔁 처음부터 다시</button>
+        <button class="pill ghost" id="nsClearStickersBtn" type="button">🧹 별 스티커 지우기</button>
+      </div>
       ${isNumber ? `
       <div class="ns-settings-row" style="margin-top:12px;">
         <label>범위</label>
@@ -1427,6 +1459,7 @@ function openNumStudySettings(){
       <div class="ns-settings-row" style="flex-direction:column; align-items:flex-start; gap:8px; margin-top:12px;">
         <label style="font-weight:700;">순서</label>
         <label class="ns-settings-toggle"><input type="radio" name="nsMode" value="sequential" ${mode==='sequential'?'checked':''}> 순서대로 (지난번 다음부터)</label>
+        <label class="ns-settings-toggle"><input type="radio" name="nsMode" value="sequential_fresh" ${mode==='sequential_fresh'?'checked':''}> 순서대로 (항상 처음부터)</label>
         <label class="ns-settings-toggle"><input type="radio" name="nsMode" value="random" ${mode==='random'?'checked':''}> 무작위</label>
       </div>
       <div class="ns-settings-row" style="flex-direction:column; align-items:flex-start; gap:8px; margin-top:12px;">
@@ -1469,11 +1502,14 @@ function openNumStudySettings(){
       ns.settings.quiz = quizInput ? quizInput.checked : true;
       nsSaveSettings();
       const nameEdited = isHangul && nsHangulSet() === 'name';   // 직접 적는 이름은 바뀌었을 수 있으니 처음부터
-      if(nsRecordKey() !== prevKey || nameEdited){
+      // 숫자 범위를 바꾸면 새 범위의 첫 숫자부터 다시 시작합니다(예전엔 범위를 바꿔도 지난번 다음 숫자부터 이어졌음).
+      const rangeChanged = isNumber && (ns.settings.rangeMin !== prevRange[0] || ns.settings.rangeMax !== prevRange[1]);
+      if(rangeChanged){ delete nsRecords.last[nsRecordKey()]; nsSaveRecords(); }
+      if(nsRecordKey() !== prevKey || nameEdited || rangeChanged){
         // 글자 묶음을 바꾸면 그 묶음에서 지난번에 배운 다음 글자부터 새로 시작합니다.
         nsStrokePathCache.clear();
         const last = nsRecords.last[nsRecordKey()];
-        ns.current = (last === undefined || nameEdited) ? null : last;
+        ns.current = (last === undefined || nameEdited || rangeChanged || ns.settings.mode === 'sequential_fresh') ? null : last;
         ns.session = { completed:0 };
         nsNextNumber();
       }
@@ -1484,6 +1520,14 @@ function openNumStudySettings(){
     },
     { wide:true, vertical:false }
   );
+  // 설정 창 안의 즉시 실행 버튼(누르면 바로 적용하고 창을 닫음)
+  dlg.querySelector('#nsRestartBtn').addEventListener('click', ()=>{ closeDialog(); nsRestartFromBeginning(false); toast('🔁 처음부터 다시 시작해요!'); });
+  dlg.querySelector('#nsClearStickersBtn').addEventListener('click', ()=>{
+    closeDialog();
+    setTimeout(()=> showConfirmDialog('<div>별 스티커를<br>모두 지울까요?</div><small>이 과목(묶음)의 배운 기록이 지워지고 처음부터 시작해요.</small>', ()=>{
+      nsRestartFromBeginning(true); toast('🧹 별 스티커를 지웠어요.');
+    }, '네, 지울래요'), 220);
+  });
 }
 
 // ---------------- 보상: 목표 개수 완주 시 고고다이노 영상 ----------------
