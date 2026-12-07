@@ -526,6 +526,52 @@ function check(cond, msg){
   check(lines.a >= 5 && lines.b >= 5 && lines.uniq && lines.intro === '안녕! 나는 율이야|안녕, 나는 온이야|안녕! 나는 렉스야', '율·온 대사가 각각 5개 이상, 첫 줄은 자기소개 (' + lines.intro + ')');
   check(vickyV.pitch > rexV.pitch && amberV.pitch > ankiV.pitch && yulV.pitch > rexV.pitch, '여성/아이 캐릭터는 더 높은 목소리');
 
+  console.log('숫자공부 처음부터 다시 / 범위 변경 / 항상 처음부터 / 잠긴 쓰기 칸 안내');
+  const rs = await page.evaluate(async ()=>{
+    const out = {};
+    const tick = (ms)=> new Promise(r=> setTimeout(r, ms || 60));
+    ns.settings.micMode = 'off'; ns.settings.mode = 'sequential'; ns.settings.rangeMin = 0; ns.settings.rangeMax = 10;
+    nsRecords.last.number = 5; nsSaveRecords();
+    openStudy('number'); await tick();
+    out.resumed = ns.current;                                   // 지난번 다음(6)부터 이어서
+    // 범위를 3~8로 바꾸면 3부터
+    openNumStudySettings(); await tick(120);
+    document.getElementById('nsMin').value = '3'; document.getElementById('nsMax').value = '8';
+    document.querySelector('#confirmOverlayEl button.alt[data-idx]').click(); await tick();
+    out.afterRange = ns.current; out.lastCleared = nsRecords.last.number === undefined;
+    // 진행하다가 "처음부터 다시"
+    ns.current = 6; nsRecords.last.number = 6;
+    openNumStudySettings(); await tick(120);
+    document.getElementById('nsRestartBtn').click(); await tick();
+    out.afterRestart = ns.current; out.session = ns.session.completed;
+    // 별 스티커 지우기(확인 창 거쳐서)
+    nsRecords.number = { 3:2, 4:1 }; nsSaveRecords();
+    openNumStudySettings(); await tick(120);
+    document.getElementById('nsClearStickersBtn').click(); await tick(400);
+    document.querySelector('#confirmOverlayEl button.danger').click(); await tick();
+    out.stickers = Object.keys(nsRecords.number).length;
+    // 순서대로(항상 처음부터): 기록이 있어도 첫 숫자부터
+    ns.settings.mode = 'sequential_fresh'; nsRecords.last.number = 7; exitNumberStudy(); openStudy('number'); await tick();
+    out.fresh = ns.current;
+    // 마이크 확인이 켜진 상태: 잠긴 쓰기 칸을 누르면 이유 안내, 확인 뒤에는 써짐
+    ns.settings.mode = 'sequential'; ns.settings.micMode = 'every';
+    nsGoStage('trace'); await tick(300);
+    const cover = document.getElementById('nsGateCover');
+    out.cover = !!cover;
+    if(cover) cover.dispatchEvent(new PointerEvent('pointerdown', { bubbles:true }));
+    out.nudge = document.getElementById('nsMicBtn').classList.contains('nudge');
+    nsUnlockTrace();
+    out.unlocked = !document.getElementById('nsGateCover') && !document.getElementById('nsTraceWrap').classList.contains('gated');
+    ns.settings.micMode = 'off'; ns.settings.rangeMin = 0; ns.settings.rangeMax = 10; nsSaveSettings(); exitNumberStudy();
+    return out;
+  });
+  check(rs.resumed === 6, '순서대로: 지난번 다음 숫자부터 이어서 (' + rs.resumed + ')');
+  check(rs.afterRange === 3 && rs.lastCleared, '숫자 범위를 바꾸면 새 범위 첫 숫자부터 (' + rs.afterRange + ')');
+  check(rs.afterRestart === 3 && rs.session === 0, '설정의 "처음부터 다시"로 첫 숫자부터 (' + rs.afterRestart + ')');
+  check(rs.stickers === 0, '별 스티커 지우기(확인 후)');
+  check(rs.fresh === 3, '순서대로(항상 처음부터): 기록이 있어도 첫 숫자부터 (' + rs.fresh + ')');
+  check(rs.cover && rs.nudge && rs.unlocked, '마이크 확인 전 잠긴 쓰기 칸을 누르면 안내, 확인 뒤엔 써짐');
+
   console.log('김율·김온 이름 쓰기');
   await page.evaluate(()=>{ ns.settings.micMode = 'off'; ns.settings.hangulSet = 'syllable'; openStudy('hangul'); });
   await page.waitForSelector('#nsQuickSets .ns-quick-btn');
