@@ -288,6 +288,9 @@ const CHARACTERS = [
   // 고고다이노 중장비팀(2026-12-12 보호자가 준 도안, 회색 배경은 tools/clean_bg.py로 흰색 처리)
   {id:'lucky',   name:'럭키',   src:'characters/lucky.jpg',   vehicleSrc:'characters/lucky_v.jpg',   franchise:'gogodino', team:'heavy'},
   {id:'dorothy', name:'도로시', src:'characters/dorothy.jpg', vehicleSrc:'characters/dorothy_v.jpg', franchise:'gogodino', team:'heavy'},
+  {id:'connie',  name:'코니',   src:'characters/connie.jpg',  vehicleSrc:'characters/connie_v.jpg',  franchise:'gogodino', team:'heavy'},  // 믹서트럭
+  {id:'trixie',  name:'트릭시', src:'characters/trixie.jpg',  vehicleSrc:'characters/trixie_v.jpg',  franchise:'gogodino', team:'heavy'},  // 덤프트럭
+  {id:'punch',   name:'펀치',   src:'characters/punch.jpg',   vehicleSrc:'characters/punch_v.jpg',   franchise:'gogodino', team:'heavy'},  // 롤러
   // 로보카폴리 4종 - 2026-11-16 보호자가 준 새 기본 모습 도안으로 교체(ver:2), 헬리 변신 도안 추가.
   // ver: 기본 모습 도안을 바꾸면 숫자를 올립니다. 예전 도안으로 칠하던 그림은 선이 어긋나므로 "이어서 칠하기" 대신 새로 칠합니다.
   // src 뒤의 ?v= 는 기기/브라우저에 남은 예전 그림 파일 대신 새 파일을 받게 하려는 표시입니다.
@@ -350,6 +353,9 @@ const CHARACTER_VOICES = {
   peri:  { pitch:1.45, rate:0.95, variant:2, gender:'female' },  // 페리 - 여성 캐릭터
   lucky: { pitch:0.85, rate:0.95, variant:1 },                   // 럭키 - 중장비팀(크레인)
   dorothy:{ pitch:1.4, rate:1.0,  variant:3, gender:'female' },  // 도로시 - 중장비팀(불도저), 여성 캐릭터
+  connie:{ pitch:0.95, rate:1.05, variant:2 },                   // 코니 - 중장비팀(믹서트럭)
+  trixie:{ pitch:1.5,  rate:1.05, variant:0, gender:'female' },  // 트릭시 - 중장비팀(덤프트럭), 여성 캐릭터
+  punch: { pitch:0.75, rate:0.9,  variant:3 },                   // 펀치 - 중장비팀(롤러), 듬직하게
   poli:  { pitch:1.0,  rate:0.95, variant:0 },
   roy:   { pitch:0.7,  rate:0.85, variant:3 },                   // 로이 - 큰 소방차
   amber: { pitch:1.5,  rate:0.9,  variant:1, gender:'female' },  // 엠버 - 여성 캐릭터
@@ -373,6 +379,9 @@ const CHARACTER_LINES = {
   roy:   ['안녕! 나는 로이야', '불이 나면 내가 출동할게', '삐뽀삐뽀! 소방차 출동!', '걱정 마, 내가 있잖아', '불조심, 꼭 해야 해!'],
   amber: ['안녕! 나는 엠버야', '다친 친구는 없니?', '구급차가 달려갑니다', '모두 건강하게 지내자', '아프면 꼭 말해줘'],
   lucky:   ['안녕! 나는 럭키야', '중장비팀 출동!', '크레인으로 번쩍 들어 올려 줄게!', '무거운 것도 문제없어!', '영차영차, 힘을 모으자!'],
+  connie:  ['안녕! 나는 코니야', '중장비팀 출동!', '빙글빙글 시멘트를 섞어 줄게!', '튼튼한 집을 같이 지어 보자!', '척척 날개를 펼쳐라!'],
+  trixie:  ['안녕! 나는 트릭시야', '중장비팀 출동!', '흙이랑 돌을 가득 실어 나를게!', '와르르! 짐 내리기 끝!', '무거운 짐도 내가 다 옮길게!'],
+  punch:   ['안녕! 나는 펀치야', '중장비팀 출동!', '롤러로 꾹꾹 눌러서 길을 평평하게!', '울퉁불퉁한 길은 나한테 맡겨!', '쿵쿵, 힘이 넘친다!'],
   dorothy: ['안녕! 나는 도로시야', '중장비팀 출동!', '불도저로 길을 만들어 줄게!', '울퉁불퉁한 길도 내가 평평하게!', '같이 치우면 금방이야!'],
   peri:  ['안녕! 나는 페리야', '다친 친구는 내가 도와줄게', '같이 놀자!', '삐뽀삐뽀, 페리 출동!', '모두 건강하게 지내자'],
   helly: ['안녕! 나는 헬리야', '프로펠러가 빙글빙글!', '하늘에서 내려다볼까?', '높이높이 날아가자', '위에서 보면 다 보여!'],
