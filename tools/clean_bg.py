@@ -44,7 +44,7 @@ def clean(src, dst):
         comp += 1; pix = bfs(int(s))
         if len(pix) >= HOLE_MIN:
             ys, xs = np.divmod(np.array(pix), w)
-            if len(pix) / ((ys.ptp()+1) * (xs.ptp()+1)) >= HOLE_FILL:
+            if len(pix) / ((np.ptp(ys)+1) * (np.ptp(xs)+1)) >= HOLE_FILL:   # numpy 2에는 ndarray.ptp()가 없음
                 bg[pix] = True; holes += 1
     # 3) 배경 위에 떠 있는 작은 어두운 점(질감 얼룩)도 지움: 둘레가 거의 다 배경인 작은 덩어리만
     dark = (~passable).ravel() & (lum.ravel() < LO)
