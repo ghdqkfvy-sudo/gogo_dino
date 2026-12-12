@@ -902,3 +902,8 @@ button.pill:disabled{opacity:.4; cursor:default;}
 .ns-gate-cover span{background:rgba(46,35,80,.82); color:#fff; font-family:'Jua'; font-size:16px; padding:10px 16px; border-radius:999px; opacity:0; transition:opacity .2s;}
 .ns-gate-cover.nudge span{opacity:1; animation:propShake .5s ease-in-out;}
 .pill.nudge{animation:propBoing .6s cubic-bezier(.3,1.6,.5,1) 2;}
+
+/* 캐릭터 고르기: 만화 안의 팀 소제목(예: 고고다이노 중장비팀) */
+.char-team-head{margin:16px 4px 10px; font-family:'Jua'; font-size:15px; color:var(--fr-color,#555); display:flex; align-items:center; gap:6px;
+  padding-top:12px; border-top:2px dashed color-mix(in srgb, var(--fr-color,#999) 35%, transparent);}
+.char-team-head span{font-size:18px;}

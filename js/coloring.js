@@ -275,21 +275,31 @@ function renderCharGrid(){
         <span class="fr-badge">${meta.emoji}</span>
         <span class="fr-label">${meta.label}</span>
       </div>
-      <div class="char-section-grid">${inner}</div>
+      ${inner}
     </div>`;
   };
+  const gridOf = (html)=> `<div class="char-section-grid">${html}</div>`;
   const thumb = (ch, fr, custom)=>`
           <div class="char-thumb has-fr" role="button" tabindex="0" aria-label="${escapeHtml(ch.name)} 색칠하기" data-char="${ch.id}" style="--fr-color:${(FRANCHISES[fr]||{}).color||'#888'};">
             ${custom?`<button class="thumb-del" data-del="${ch.id}" aria-label="${escapeHtml(ch.name)} 도안 지우기">✕</button>`:''}
             <img src="${ch.src}" alt="${escapeHtml(ch.name)}" loading="lazy">
             <span>${escapeHtml(ch.name)}</span>
           </div>`;
-  grid.innerHTML = order.map(fr=> section(fr, CHARACTERS.filter(c=>c.franchise===fr).map(ch=>thumb(ch, fr)).join(''))).join('')
+  // 팀이 없는 캐릭터를 먼저, 그다음 팀(예: 고고다이노 중장비팀)마다 소제목과 줄을 따로 그립니다.
+  const franchiseBody = (fr)=>{
+    const chars = CHARACTERS.filter(c=>c.franchise===fr);
+    const teams = [];
+    chars.forEach(c=>{ if(c.team && !teams.includes(c.team)) teams.push(c.team); });
+    return gridOf(chars.filter(c=>!c.team).map(ch=>thumb(ch, fr)).join(''))
+      + teams.map(t=>{ const tm = TEAMS[t] || { label:t, emoji:'⭐' };
+          return `<div class="char-team-head"><span>${tm.emoji}</span> ${escapeHtml(tm.label)}</div>` + gridOf(chars.filter(c=>c.team===t).map(ch=>thumb(ch, fr)).join('')); }).join('');
+  };
+  grid.innerHTML = order.map(fr=> section(fr, franchiseBody(fr))).join('')
     // 내 그림: 직접 그린 그림이나 색칠 도안 사진을 불러와서 똑같이 색칠할 수 있습니다.
-    + section('custom', customTemplates.map(t=>thumb(t, 'custom', true)).join('') + `
+    + section('custom', gridOf(customTemplates.map(t=>thumb(t, 'custom', true)).join('') + `
           <div class="char-thumb add-template" role="button" tabindex="0" aria-label="내 그림 불러오기" id="addTemplateBtn">
             <div class="plus">＋</div><span>내 그림 불러오기</span>
-          </div>`)
+          </div>`))
     + `<input type="file" id="templateFile" accept="image/*" hidden>`;
   grid.querySelectorAll('.char-thumb[data-char]').forEach(el=>{
     el.addEventListener('click', (e)=>{

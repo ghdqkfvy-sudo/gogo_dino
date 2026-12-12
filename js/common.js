@@ -285,6 +285,9 @@ const CHARACTERS = [
   {id:'anki',  name:'안키',  src:'characters/anki.jpg',  vehicleSrc:'characters/anki_v.jpg', franchise:'gogodino'},
   {id:'storm', name:'스톰',  src:'characters/storm.jpg', vehicleSrc:'characters/storm_v.jpg', franchise:'gogodino'},
   {id:'peri',  name:'페리',  src:'characters/peri.jpg',  vehicleSrc:'characters/peri_v.jpg',  franchise:'gogodino'},
+  // 고고다이노 중장비팀(2026-12-12 보호자가 준 도안, 회색 배경은 tools/clean_bg.py로 흰색 처리)
+  {id:'lucky',   name:'럭키',   src:'characters/lucky.jpg',   vehicleSrc:'characters/lucky_v.jpg',   franchise:'gogodino', team:'heavy'},
+  {id:'dorothy', name:'도로시', src:'characters/dorothy.jpg', vehicleSrc:'characters/dorothy_v.jpg', franchise:'gogodino', team:'heavy'},
   // 로보카폴리 4종 - 2026-11-16 보호자가 준 새 기본 모습 도안으로 교체(ver:2), 헬리 변신 도안 추가.
   // ver: 기본 모습 도안을 바꾸면 숫자를 올립니다. 예전 도안으로 칠하던 그림은 선이 어긋나므로 "이어서 칠하기" 대신 새로 칠합니다.
   // src 뒤의 ?v= 는 기기/브라우저에 남은 예전 그림 파일 대신 새 파일을 받게 하려는 표시입니다.
@@ -317,6 +320,10 @@ const DEFAULT_FIELD_FRIENDS = [
 ];
 // 내 그림 도안: 보호자가 사진/그림 파일을 불러와 등록한 색칠 도안 (기기 안에만 저장, field.js의 저장소 참고)
 let customTemplates = [];   // {id, name, src(dataURL)}
+// 한 만화 안의 팀(섹션 안 소제목). 캐릭터에 team이 있으면 그 팀 줄에 따로 모아 보여줍니다.
+const TEAMS = {
+  heavy: { label:'중장비팀', emoji:'🚧' },
+};
 function getDef(id){
   const c = CHARACTERS.find(c=>c.id===id);
   if(c) return c;
@@ -341,6 +348,8 @@ const CHARACTER_VOICES = {
   anki:  { pitch:0.7,  rate:0.8,  variant:3 },                   // 안키 - 덩치 큰 안킬로사우루스
   storm: { pitch:0.85, rate:1.1,  variant:2 },
   peri:  { pitch:1.45, rate:0.95, variant:2, gender:'female' },  // 페리 - 여성 캐릭터
+  lucky: { pitch:0.85, rate:0.95, variant:1 },                   // 럭키 - 중장비팀(크레인)
+  dorothy:{ pitch:1.4, rate:1.0,  variant:3, gender:'female' },  // 도로시 - 중장비팀(불도저), 여성 캐릭터
   poli:  { pitch:1.0,  rate:0.95, variant:0 },
   roy:   { pitch:0.7,  rate:0.85, variant:3 },                   // 로이 - 큰 소방차
   amber: { pitch:1.5,  rate:0.9,  variant:1, gender:'female' },  // 엠버 - 여성 캐릭터
@@ -363,6 +372,8 @@ const CHARACTER_LINES = {
   poli:  ['안녕! 나는 폴리야', '출동! 안전이 제일 중요해', '도움이 필요하면 불러줘', '우리 모두 안전하게 놀자', '순찰 중이야, 이상 없음!'],
   roy:   ['안녕! 나는 로이야', '불이 나면 내가 출동할게', '삐뽀삐뽀! 소방차 출동!', '걱정 마, 내가 있잖아', '불조심, 꼭 해야 해!'],
   amber: ['안녕! 나는 엠버야', '다친 친구는 없니?', '구급차가 달려갑니다', '모두 건강하게 지내자', '아프면 꼭 말해줘'],
+  lucky:   ['안녕! 나는 럭키야', '중장비팀 출동!', '크레인으로 번쩍 들어 올려 줄게!', '무거운 것도 문제없어!', '영차영차, 힘을 모으자!'],
+  dorothy: ['안녕! 나는 도로시야', '중장비팀 출동!', '불도저로 길을 만들어 줄게!', '울퉁불퉁한 길도 내가 평평하게!', '같이 치우면 금방이야!'],
   peri:  ['안녕! 나는 페리야', '다친 친구는 내가 도와줄게', '같이 놀자!', '삐뽀삐뽀, 페리 출동!', '모두 건강하게 지내자'],
   helly: ['안녕! 나는 헬리야', '프로펠러가 빙글빙글!', '하늘에서 내려다볼까?', '높이높이 날아가자', '위에서 보면 다 보여!'],
 };

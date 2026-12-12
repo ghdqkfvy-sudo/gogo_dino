@@ -406,6 +406,27 @@ function check(cond, msg){
   check(nd.periOk, '페리는 고고다이노 친구 + 여성 목소리, 헬리는 변신 도안 있음');
   check(nd.staleFresh, '예전 도안으로 칠하던 그림은 어긋나지 않게 새로 칠하기(같은 친구에 덮어쓰기)');
 
+  console.log('고고다이노 중장비팀: 럭키·도로시');
+  const hv = await page.evaluate(async ()=>{
+    const out = {};
+    for(const [id, form] of [['lucky','src'],['lucky','vehicleSrc'],['dorothy','src'],['dorothy','vehicleSrc']]){
+      const def = getDef(id); const a = await loadAndAnalyze(id + '_' + form + '_t', def[form]);
+      let n = 0, bgN = 0; for(let l=0;l<a.regionCount;l++){ if(l===a.bgLabel) continue; const m = getRegionMask(a,l); if(m && m.w > 12 && m.h > 12) n++; }
+      for(let i=0;i<a.labelMap.length;i++) if(a.labelMap[i]===a.bgLabel) bgN++;
+      out[id + (form === 'src' ? '' : '_v')] = { n, bg: +(bgN / a.labelMap.length).toFixed(2), bgOk: a.bgLabel >= 0 };
+    }
+    openCharPick(); renderCharGrid();
+    const head = Array.from(document.querySelectorAll('.char-team-head')).find(h=> h.textContent.includes('중장비팀'));
+    const sec = head && head.closest('.char-section');
+    out.inGogo = !!(sec && sec.textContent.includes('고고다이노') && head.nextElementSibling.querySelector('[data-char="lucky"]') && head.nextElementSibling.querySelector('[data-char="dorothy"]'));
+    out.voice = voiceFor('dorothy').gender === 'female' && !!voiceFor('lucky') && linesFor('dorothy','도로시')[0] === '안녕! 나는 도로시야';
+    go('screen-home');
+    return out;
+  });
+  check(['lucky','lucky_v','dorothy','dorothy_v'].every(k=> hv[k].bgOk && hv[k].bg > 0.3 && hv[k].n >= 20), '중장비팀 도안 4장: 회색 배경이 흰 바탕으로 처리되고 칠할 칸 충분 (' + ['lucky','lucky_v','dorothy','dorothy_v'].map(k=> k + ':' + hv[k].n + '칸/배경' + hv[k].bg).join(' ') + ')');
+  check(hv.inGogo, '고고다이노 섹션 안에 🚧 중장비팀 소제목과 럭키·도로시');
+  check(hv.voice, '도로시는 여성 목소리, 럭키·도로시 전용 대사');
+
   console.log('새 색칠 친구들');
   const fr = await page.evaluate(async ()=>{
     const ids = CHARACTERS.filter(c=>c.franchise==='friends').map(c=>c.id);
