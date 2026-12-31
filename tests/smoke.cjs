@@ -674,6 +674,66 @@ function check(cond, msg){
   check(tts.retryOnce && tts.avoidBad, '곧바로 실패한 말만 한 번 다시 말하고, 실패한 음성은 다시 안 씀');
   check(tts.micStops && tts.voiceCount === 4, `마이크 켜기 전 말 멈춤, 한국어 음성 ${tts.voiceCount}개로 점검 표시`);
 
+  console.log('영어: 미국식 발음 / 낱말 없음 / 실제 발음 판독');
+  const en = await page.evaluate(async ()=>{
+    const tick = (ms)=> new Promise(r=> setTimeout(r, ms || 30));
+    const out = {};
+    const v = (voiceURI, lang, localService)=> ({ voiceURI, lang, localService });
+    const pick = (voices)=>{ const i = nsPickFromPool(nsNativeVoicePool(voices, 'en-US'), undefined, undefined); return i === undefined ? null : voices[i].voiceURI; };
+    out.us = pick([ v('en-au-x-aub-local','en-AU',true), v('en-in-x-ena-local','en-IN',true), v('en-us-x-tpf-network','en-US',false), v('en-us-x-iob-local','en_US',true), v('en-us-x-sfg-local','en-US',true) ]);
+    out.noUs = pick([ v('en-gb-x-gba-local','en-GB',true), v('en-in-x-ena-local','en-IN',true) ]);
+    // 판독 규칙
+    const m = nsSpeechMatches, L = NS_LETTER_SOUNDS;
+    out.yes = [ m(['Dee'], L.D), m(['x','D D D'], L.D), m(['double u'], L.W), m(['see'], L.C), m(['5'], ['오']), m(['까'], ['가']), m(['하나요'], ['하나','일','1']), m(['둘 둘'], ['둘','이','2']) ];
+    out.no = [ m(['dog'], L.D), m(['tea'], L.D), m(['카'], ['가']), m(['고양이'], ['둘','이','2']), m([], L.D), m([''], L.D) ];
+    // 화면 흐름: 가짜 인식기로 틀림 → 다시 → 말하는 도중 맞음
+    const realA = window.SpeechRecognition, realW = window.webkitSpeechRecognition, realSpeak = nsSpeak;
+    const said = [], recs = [];
+    nsSpeak = (t, lang)=> said.push(lang + ':' + t);
+    window.SpeechRecognition = function(){ recs.push(this); this.start = ()=>{}; this.abort = ()=>{ this.aborted = true; }; };
+    const send = (r, text, isFinal)=>{ const res = [{ transcript:text }]; res.isFinal = isFinal; r.onresult({ results:[res] }); };
+    nsRecogBroken = false; ns.settings.judge = true; ns.settings.micMode = 'every'; ns.settings.mode = 'sequential'; ns.settings.englishSet = 'upper';
+    nsRecords.last = {}; openStudy('english'); ns.current = 3; nsGoStage('reveal');
+    out.card = document.getElementById('nsStageCard').textContent;
+    out.reveal = said[said.length-1];
+    nsGoStage('trace'); out.prompt = said[said.length-1];
+    const btn = ()=> document.getElementById('nsMicBtn'), locked = ()=> !!document.getElementById('nsGateCover');
+    btn().click(); out.startedNow = recs.length === 1 && recs[0].lang === 'en-US';
+    recs[0].onaudiostart(); out.listening = btn().classList.contains('listening');
+    send(recs[0], 'tea', true);
+    out.wrong = locked() && !btn().disabled && document.getElementById('nsMicHint').textContent.includes('tea');
+    btn().click(); recs[1].onaudiostart(); send(recs[1], 'dee', false); out.right = !locked() && recs[1].aborted === true;
+    // 계속 안 맞아도 세 번째엔 통과
+    nsGoStage('trace');
+    for(let i=0;i<3;i++){ btn().click(); send(recs[recs.length-1], 'tea', true); }
+    out.never = !locked();
+    // 화면을 떠난 뒤 늦게 온 결과는 무시
+    nsGoStage('trace'); btn().click(); const late = recs[recs.length-1]; nsGoStage('trace'); send(late, 'dee', true); out.late = locked();
+    // 인식 서비스가 안 되면 소리 크기 확인으로 이어짐
+    const gum = navigator.mediaDevices.getUserMedia; let opened = 0, constraints = null;
+    const ac = new AudioContext(), osc = ac.createOscillator(), dst = ac.createMediaStreamDestination(); osc.connect(dst); osc.start();
+    navigator.mediaDevices.getUserMedia = (c)=>{ opened++; constraints = c.audio; return Promise.resolve(dst.stream.clone()); };
+    btn().click(); recs[recs.length-1].onerror({ error:'network' });
+    out.fallback = opened === 1 && nsRecognizerKind() === null && constraints.echoCancellation === false;
+    const t0 = performance.now(); while(locked() && performance.now() - t0 < 4000) await tick();
+    out.volumePass = !locked(); out.ms = Math.round(performance.now() - t0);
+    // 마이크를 미리 열어두고, 단계를 떠나면 끔
+    nsGoStage('trace'); nsWarmMic(); await tick(); const warm = opened === 2 && await ns._micOpen;
+    btn().click(); await tick(); out.warm = opened === 2;
+    nsStopMic(); await tick(); out.released = !!warm && warm.getTracks().every(t=> t.readyState === 'ended');
+    navigator.mediaDevices.getUserMedia = gum; ac.close();
+    window.SpeechRecognition = realA; window.webkitSpeechRecognition = realW; nsSpeak = realSpeak; nsRecogBroken = false; nsMicGranted = false;
+    ns.settings.micMode = 'off'; nsSaveSettings(); exitNumberStudy();
+    return out;
+  });
+  check(en.us === 'en-us-x-sfg-local' && en.noUs === null, '영어는 미국 음성만 고름 (' + en.us + ')');
+  check(en.yes.every(Boolean) && !en.no.some(Boolean), '발음 판독 규칙 (맞음 ' + en.yes + ' / 틀림 ' + en.no + ')');
+  check(!/Dog|디/.test(en.card) && en.reveal === 'en-US:D' && en.prompt === 'en-US:Say, D!', '영어는 낱말 없이 글자만, 안내도 미국 음성 (' + en.reveal + ' / ' + en.prompt + ')');
+  check(en.startedNow && en.listening, '말하기 시작을 누르면 기다림 없이 바로 인식 시작');
+  check(en.wrong && en.right && en.never && en.late, '틀리면 다시, 맞으면 즉시 통과, 세 번이면 통과, 늦은 결과는 무시');
+  check(en.fallback && en.volumePass, '인식이 안 되면 소리 크기 확인으로 이어짐 (' + en.ms + 'ms)');
+  check(en.warm && en.released, '마이크 미리 열기 재사용, 끝나면 꺼짐');
+
   console.log('보상 영상 자막 끄기');
   const cc = await page.evaluate(async ()=>{
     const unloaded = []; let opts = null;
