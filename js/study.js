@@ -138,32 +138,32 @@ const HANGUL_ITEMS = [
   { glyph:'ㅎ', name:'히읗', word:'하마', emoji:'🦛', strokes:[ L([150,72],[150,104]), L([82,132],[218,132]), ARC(150,245,70,72,-90,-450) ] },
 ];
 const ENGLISH_ITEMS = [
-  { glyph:'A', ko:'에이', word:'Apple', emoji:'🍎', strokes:[ L([150,95],[80,325]), L([150,95],[220,325]), L([105,245],[195,245]) ] },
-  { glyph:'B', ko:'비', word:'Ball', emoji:'⚽', strokes:[ L([90,95],[90,325]), S([90,95],[165,95],[203,118],[205,172],[170,205],[90,205]), S([90,205],[180,205],[220,235],[220,295],[180,325],[90,325]) ] },
-  { glyph:'C', ko:'씨', word:'Cat', emoji:'🐱', strokes:[ ARC(160,210,95,115,-40,-320) ] },
-  { glyph:'D', ko:'디', word:'Dog', emoji:'🐶', strokes:[ L([90,95],[90,325]), S([90,95],[150,95],[210,140],[225,210],[210,280],[150,325],[90,325]) ] },
-  { glyph:'E', ko:'이', word:'Egg', emoji:'🥚', strokes:[ L([90,95],[90,325]), L([90,95],[215,95]), L([90,210],[195,210]), L([90,325],[215,325]) ] },
-  { glyph:'F', ko:'에프', word:'Fish', emoji:'🐟', strokes:[ L([90,95],[90,325]), L([90,95],[215,95]), L([90,210],[195,210]) ] },
-  { glyph:'G', ko:'지', word:'Grapes', emoji:'🍇', strokes:[ ARC(155,210,90,115,-40,-340,[[240,215],[165,215]]) ] },
-  { glyph:'H', ko:'에이치', word:'Hat', emoji:'🎩', strokes:[ L([85,95],[85,325]), L([215,95],[215,325]), L([85,210],[215,210]) ] },
-  { glyph:'I', ko:'아이', word:'Ice cream', emoji:'🍦', strokes:[ L([150,95],[150,325]), L([105,95],[195,95]), L([105,325],[195,325]) ] },
-  { glyph:'J', ko:'제이', word:'Juice', emoji:'🧃', strokes:[ S([200,95],[200,270],[185,315],[150,328],[115,315],[98,282]) ] },
-  { glyph:'K', ko:'케이', word:'Kite', emoji:'🪁', strokes:[ L([90,95],[90,325]), L([215,95],[90,222]), L([135,178],[220,325]) ] },
-  { glyph:'L', ko:'엘', word:'Lion', emoji:'🦁', strokes:[ L([90,95],[90,325],[215,325]) ] },
-  { glyph:'M', ko:'엠', word:'Moon', emoji:'🌙', strokes:[ L([75,325],[75,95]), L([75,95],[150,255],[225,95]), L([225,95],[225,325]) ] },
-  { glyph:'N', ko:'엔', word:'Nose', emoji:'👃', strokes:[ L([85,325],[85,95]), L([85,95],[215,325]), L([215,325],[215,95]) ] },
-  { glyph:'O', ko:'오', word:'Orange', emoji:'🍊', strokes:[ ARC(150,210,90,115,-90,-450) ] },
-  { glyph:'P', ko:'피', word:'Pig', emoji:'🐷', strokes:[ L([90,95],[90,325]), S([90,95],[170,95],[210,125],[210,185],[170,215],[90,215]) ] },
-  { glyph:'Q', ko:'큐', word:'Queen', emoji:'👑', strokes:[ ARC(150,205,90,112,-90,-450), L([165,262],[228,335]) ] },
-  { glyph:'R', ko:'알', word:'Rabbit', emoji:'🐰', strokes:[ L([90,95],[90,325]), S([90,95],[170,95],[210,125],[210,185],[170,215],[90,215]), L([150,215],[220,325]) ] },
-  { glyph:'S', ko:'에스', word:'Sun', emoji:'☀️', strokes:[ S([210,130],[185,100],[150,92],[110,102],[90,135],[105,175],[150,200],[195,225],[212,265],[195,310],[150,328],[105,318],[85,290]) ] },
-  { glyph:'T', ko:'티', word:'Tree', emoji:'🌳', strokes:[ L([75,95],[225,95]), L([150,95],[150,325]) ] },
-  { glyph:'U', ko:'유', word:'Umbrella', emoji:'☂️', strokes:[ S([85,95],[85,250],[100,300],[150,328],[200,300],[215,250],[215,95]) ] },
-  { glyph:'V', ko:'브이', word:'Van', emoji:'🚐', strokes:[ L([75,95],[150,325],[225,95]) ] },
-  { glyph:'W', ko:'더블유', word:'Whale', emoji:'🐳', strokes:[ L([60,95],[105,325],[150,160],[195,325],[240,95]) ] },
-  { glyph:'X', ko:'엑스', word:'Xylophone', emoji:'🎵', strokes:[ L([80,95],[220,325]), L([220,95],[80,325]) ] },
-  { glyph:'Y', ko:'와이', word:'Yo-yo', emoji:'🪀', strokes:[ L([80,95],[150,210]), L([220,95],[150,210],[150,325]) ] },
-  { glyph:'Z', ko:'지', word:'Zebra', emoji:'🦓', strokes:[ L([80,95],[220,95],[80,325],[220,325]) ] },
+  { glyph:'A', strokes:[ L([150,95],[80,325]), L([150,95],[220,325]), L([105,245],[195,245]) ] },
+  { glyph:'B', strokes:[ L([90,95],[90,325]), S([90,95],[165,95],[203,118],[205,172],[170,205],[90,205]), S([90,205],[180,205],[220,235],[220,295],[180,325],[90,325]) ] },
+  { glyph:'C', strokes:[ ARC(160,210,95,115,-40,-320) ] },
+  { glyph:'D', strokes:[ L([90,95],[90,325]), S([90,95],[150,95],[210,140],[225,210],[210,280],[150,325],[90,325]) ] },
+  { glyph:'E', strokes:[ L([90,95],[90,325]), L([90,95],[215,95]), L([90,210],[195,210]), L([90,325],[215,325]) ] },
+  { glyph:'F', strokes:[ L([90,95],[90,325]), L([90,95],[215,95]), L([90,210],[195,210]) ] },
+  { glyph:'G', strokes:[ ARC(155,210,90,115,-40,-340,[[240,215],[165,215]]) ] },
+  { glyph:'H', strokes:[ L([85,95],[85,325]), L([215,95],[215,325]), L([85,210],[215,210]) ] },
+  { glyph:'I', strokes:[ L([150,95],[150,325]), L([105,95],[195,95]), L([105,325],[195,325]) ] },
+  { glyph:'J', strokes:[ S([200,95],[200,270],[185,315],[150,328],[115,315],[98,282]) ] },
+  { glyph:'K', strokes:[ L([90,95],[90,325]), L([215,95],[90,222]), L([135,178],[220,325]) ] },
+  { glyph:'L', strokes:[ L([90,95],[90,325],[215,325]) ] },
+  { glyph:'M', strokes:[ L([75,325],[75,95]), L([75,95],[150,255],[225,95]), L([225,95],[225,325]) ] },
+  { glyph:'N', strokes:[ L([85,325],[85,95]), L([85,95],[215,325]), L([215,325],[215,95]) ] },
+  { glyph:'O', strokes:[ ARC(150,210,90,115,-90,-450) ] },
+  { glyph:'P', strokes:[ L([90,95],[90,325]), S([90,95],[170,95],[210,125],[210,185],[170,215],[90,215]) ] },
+  { glyph:'Q', strokes:[ ARC(150,205,90,112,-90,-450), L([165,262],[228,335]) ] },
+  { glyph:'R', strokes:[ L([90,95],[90,325]), S([90,95],[170,95],[210,125],[210,185],[170,215],[90,215]), L([150,215],[220,325]) ] },
+  { glyph:'S', strokes:[ S([210,130],[185,100],[150,92],[110,102],[90,135],[105,175],[150,200],[195,225],[212,265],[195,310],[150,328],[105,318],[85,290]) ] },
+  { glyph:'T', strokes:[ L([75,95],[225,95]), L([150,95],[150,325]) ] },
+  { glyph:'U', strokes:[ S([85,95],[85,250],[100,300],[150,328],[200,300],[215,250],[215,95]) ] },
+  { glyph:'V', strokes:[ L([75,95],[150,325],[225,95]) ] },
+  { glyph:'W', strokes:[ L([60,95],[105,325],[150,160],[195,325],[240,95]) ] },
+  { glyph:'X', strokes:[ L([80,95],[220,325]), L([220,95],[80,325]) ] },
+  { glyph:'Y', strokes:[ L([80,95],[150,210]), L([220,95],[150,210],[150,325]) ] },
+  { glyph:'Z', strokes:[ L([80,95],[220,95],[80,325],[220,325]) ] },
 ];
 
 // 영어 소문자: 기준선 y=325, 작은 글자 윗선 y=185, 긴 글자 윗선 y=95, 아래로 내려가는 꼬리는 y=400까지.
@@ -335,7 +335,7 @@ const STUDY_SUBJECTS = {
           glyph: String(n), count: n,
           chips: [`<span class="ns-name-chip">${native}</span>`, `<span class="ns-name-chip alt">${sino}</span>`],
           speakText: `숫자 ${native}, 또는 ${sino}${nsCopula(sino)}.`, speakLang:'ko-KR',
-          promptWord: nsPickPromptWord(n), quizSay: native,
+          promptWord: nsPickPromptWord(n), accept: [native, sino, String(n)].concat(n === 0 ? ['공'] : []).filter(Boolean), quizSay: native,
           strokes: nsTwoDigitStrokes(n), demoWidth: 8, guideWidth: 24,
         };
       }
@@ -411,23 +411,14 @@ const STUDY_SUBJECTS = {
     keys(){ return ENGLISH_ITEMS.map((_,i)=>i); },
     target(){ return 7; },
     item(i){
-      const it = ENGLISH_ITEMS[i];
-      if(nsEnglishLower()){
-        const lo = it.glyph.toLowerCase();
-        return {
-          glyph: lo,
-          chips: [`<span class="ns-name-chip">${it.glyph} ${lo} · ${it.ko}</span>`, `<span class="ns-name-chip alt">${it.emoji} ${it.word}</span>`],
-          speakText: `${it.glyph}. ${it.glyph} is for ${it.word}.`, speakLang:'en-US',
-          promptWord: it.ko, quizSay: it.glyph, quizLang:'en-US',
-          strokes: ENGLISH_LOWER_STROKES[lo], demoWidth: 12,
-        };
-      }
+      // 글자 이름만 미국식 발음(en-US)으로 들려줍니다. 낱말(D → Dog)은 화면에도 소리에도 나오지 않습니다.
+      const it = ENGLISH_ITEMS[i], lower = nsEnglishLower(), lo = it.glyph.toLowerCase();
       return {
-        glyph: it.glyph, quizSay: it.glyph, quizLang:'en-US',
-        chips: [`<span class="ns-name-chip">${it.glyph} ${it.glyph.toLowerCase()} · ${it.ko}</span>`, `<span class="ns-name-chip alt">${it.emoji} ${it.word}</span>`],
-        speakText: `${it.glyph}. ${it.glyph} is for ${it.word}.`, speakLang:'en-US',
-        promptWord: it.ko,
-        strokes: it.strokes, demoWidth: 12,
+        glyph: lower ? lo : it.glyph, quizSay: it.glyph, quizLang:'en-US',
+        chips: [`<span class="ns-name-chip">${it.glyph} ${lo}</span>`],
+        speakText: it.glyph, speakLang:'en-US',
+        promptWord: it.glyph, promptLang:'en-US', accept: NS_LETTER_SOUNDS[it.glyph],
+        strokes: lower ? ENGLISH_LOWER_STROKES[lo] : it.strokes, demoWidth: 12,
       };
     },
   },
@@ -486,16 +477,19 @@ function nsGetStrokes(){
 
 let ns = {
   subject: 'number',
-  settings: { rangeMin:0, rangeMax:10, micMode:'every', mode:'sequential', hangulSet:'syllable', englishSet:'upper', childName:'', quiz:true },
+  settings: { rangeMin:0, rangeMax:10, micMode:'every', mode:'sequential', hangulSet:'syllable', englishSet:'upper', childName:'', quiz:true, judge:true },
   session: { completed:0 },
   current: null,
   stage: 'reveal',
   traceRound: 0,
   _traceMask: null,
   _drawCtx: null,
-  _micStream: null,
+  _micOpen: null,    // 열려 있는(또는 여는 중인) 마이크 스트림 Promise
+  _micCtx: null,
+  _recogCancel: null,
   _micRAF: null,
-  _noiseFloorCached: null, // 같은 공부 세션 안에서 재사용하는 바닥소음 값(재계산 생략용)
+  _micRun: 0,        // 마이크 사용 순번: 멈추거나 다시 시작하면 올라가서, 늦게 도착한 예전 결과를 버립니다
+  _speakTries: 0,    // 이번 따라쓰기에서 발음이 안 맞은 횟수
 };
 function nsSubject(){ return STUDY_SUBJECTS[ns.subject] || STUDY_SUBJECTS.number; }
 function nsItem(){ return nsSubject().item(ns.current); }
@@ -581,7 +575,6 @@ function openStudy(subject){
   // 순서 모드는 지난번에 배운 다음 글자부터 이어서 시작합니다("항상 처음부터"면 첫 글자부터).
   const last = nsRecords.last[nsRecordKey()];
   ns.current = (last === undefined || ns.settings.mode === 'sequential_fresh') ? null : last;
-  ns._noiseFloorCached = null; // 새 학습 세션을 시작할 때마다 그 자리의 소음을 다시 잽니다
   nsRollPromptMajority(); // 이번 세션에서 "하나/둘..."과 "일/이..." 중 어느 쪽을 더 자주 들려줄지 무작위로 정함
   document.getElementById('nsTitle').textContent = nsSubject().title;
   updateNsProgress();
@@ -670,10 +663,25 @@ function nsMatchGender(list, gender, nameOf){
   const re = gender === 'female' ? NS_FEMALE_VOICE_RE : NS_MALE_VOICE_RE;
   return list.find(v => re.test(nameOf(v) || '')) || null;
 }
+// 영어는 미국 음성만 씁니다. 예전엔 "en"으로 시작하는 첫 음성을 골라서 호주·인도·영국식 음성이 걸리기도 했습니다.
+// 미국 음성이 목록에 없으면 음성을 지정하지 않고 언어(en-US)만 넘겨 기기 기본 미국 음성에 맡깁니다.
+const NS_ENGLISH_VOICE = { pitch:1, rate:1 };
+const NS_US_VOICE_ORDER = [/x-tpf|x-sfg|samantha|google us english|aria|jenny|ava/i, /x-iob|x-iog|x-tpc|smtf/i];
+function nsLangMatches(voiceLang, lang){
+  const v = String(voiceLang || '').toLowerCase().replace('_', '-'), want = (lang || 'ko-KR').toLowerCase();
+  return want.startsWith('en') ? v.startsWith(want) : v.startsWith(want.slice(0,2));
+}
+function nsSortUS(list, lang){
+  if(!/^en/i.test(lang || '')) return list;
+  const score = v => {
+    const i = NS_US_VOICE_ORDER.findIndex(re => re.test((v.voiceURI || '') + ' ' + (v.name || '')));
+    return (v.localService === false ? 10 : 0) + (i < 0 ? NS_US_VOICE_ORDER.length : i);
+  };
+  return list.slice().sort((a, b)=> score(a) - score(b));
+}
 function nsPickVoice(lang, gender, variant){
   try{
-    const prefix = (lang || 'ko-KR').slice(0,2);
-    const voices = (speechSynthesis.getVoices() || []).filter(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+    const voices = nsSortUS((speechSynthesis.getVoices() || []).filter(v => nsLangMatches(v.lang, lang)), lang);
     if(!voices.length) return null;
     // 여성 친구는 여성 음성들 중에서, 나머지는 전체 음성 중에서 variant 번째를 써서 친구마다 목소리가 달라지게 합니다.
     const gendered = gender ? voices.filter(v => (gender === 'female' ? NS_FEMALE_VOICE_RE : NS_MALE_VOICE_RE).test(v.name + ' ' + v.voiceURI)) : [];
@@ -704,15 +712,14 @@ function nsLoadNativeVoices(nativeTTS){
 }
 // 한 언어의 음성 후보: 같은 목소리의 local/network 쌍은 하나로 합치고(local 우선), 오류 난 음성은 뺍니다.
 function nsNativeVoicePool(voices, lang){
-  const prefix = (lang || 'ko-KR').slice(0,2).toLowerCase();
   const byBase = new Map();
   voices.forEach((v, idx)=>{
-    if(!(v.lang || '').toLowerCase().startsWith(prefix) || nsBadNativeVoices.has(idx)) return;
+    if(!nsLangMatches(v.lang, lang) || nsBadNativeVoices.has(idx)) return;
     const base = String(v.voiceURI || idx).replace(/-(local|network)$/i, '');
     const cur = byBase.get(base);
     if(!cur || (cur.localService === false && v.localService !== false)) byBase.set(base, Object.assign({}, v, { idx }));
   });
-  return Array.from(byBase.values());
+  return nsSortUS(Array.from(byBase.values()), lang);
 }
 function nsPickFromPool(pool, gender, variant){
   if(!pool.length) return undefined;
@@ -745,13 +752,13 @@ function nsVoiceParams(voice){
     pitch: Math.max(0.82, Math.min(1.32, pitch)),
   };
 }
-function nsWebSpeakNow(text, lang, charVoice){
+function nsWebSpeakNow(text, lang, charVoice, onEnd){
   const u = new SpeechSynthesisUtterance(text);
   const voice = nsPickVoice(lang, charVoice && charVoice.gender, charVoice && charVoice.variant);
   if(voice) u.voice = voice;
   const vp = nsVoiceParams(charVoice);
   u.lang = lang; u.rate = vp.rate; u.pitch = vp.pitch;
-  u.onend = ()=>{ if(nsActiveUtterance === u) nsActiveUtterance = null; };
+  u.onend = ()=>{ if(nsActiveUtterance === u) nsActiveUtterance = null; if(onEnd) onEnd(); };
   u.onerror = (e)=>{
     if(nsActiveUtterance === u) nsActiveUtterance = null;
     const reason = e && e.error;
@@ -764,7 +771,7 @@ function nsWebSpeakNow(text, lang, charVoice){
   // 일부 안드로이드 브라우저는 speak() 직후 멈춰있는 상태로 남는 버그가 있어 한 번 깨워줍니다.
   setTimeout(()=>{ try{ if(speechSynthesis.paused) speechSynthesis.resume(); }catch(e){} }, 150);
 }
-function nsWebSpeak(text, lang, charVoice){
+function nsWebSpeak(text, lang, charVoice, onEnd){
   if(!('speechSynthesis' in window)){
     toast('이 기기에서는 소리를 들려줄 수 없어요 🔇');
     return;
@@ -773,9 +780,9 @@ function nsWebSpeak(text, lang, charVoice){
     if(speechSynthesis.paused) speechSynthesis.resume();
     if(speechSynthesis.speaking || speechSynthesis.pending){
       speechSynthesis.cancel();
-      setTimeout(()=>{ try{ nsWebSpeakNow(text, lang, charVoice); }catch(e){} }, 120);
+      setTimeout(()=>{ try{ nsWebSpeakNow(text, lang, charVoice, onEnd); }catch(e){} }, 120);
     } else {
-      nsWebSpeakNow(text, lang, charVoice);
+      nsWebSpeakNow(text, lang, charVoice, onEnd);
     }
   }catch(e){ toast('소리 재생에 문제가 있었어요 🔇'); }
 }
@@ -794,8 +801,10 @@ try{ if('speechSynthesis' in window) speechSynthesis.getVoices(); }catch(e){}
 // 말하기 순번: 새 말을 시작할 때마다 1씩 올라갑니다. 늦게 끝난(또는 실패한) 예전 말이 지금 말을 방해하지 않게 합니다.
 let nsSpeechSeq = 0;
 const NS_RETRY_WINDOW_MS = 700;   // 이 시간 안에 실패했을 때만(=아직 거의 말하지 않았을 때만) 다른 음성으로 한 번 더 말함
-function nsSpeak(text, lang, charVoice){
+// onEnd: 말이 끝까지 나왔을 때 한 번 불립니다(중간에 끊기거나 실패하면 불리지 않을 수 있음).
+function nsSpeak(text, lang, charVoice, onEnd){
   lang = lang || 'ko-KR';
+  if(!charVoice && lang === 'en-US') charVoice = NS_ENGLISH_VOICE;
   const seq = ++nsSpeechSeq;
   const nativeTTS = nsNativeTTS();
   if(nativeTTS){
@@ -811,7 +820,7 @@ function nsSpeak(text, lang, charVoice){
         // 다른 목소리가 잠깐 끼어들었다가 다음 말에 끊기는 "이상한 소리"가 났습니다. 이제는
         //  ① 그 사이 다른 말이 시작됐으면 다시 말하지 않고, ② 이미 한참 말하던 중이었으면 반복하지 않으며,
         //  ③ 실패한 음성은 이번 실행 동안 다시 고르지 않습니다.
-        nativeTTS.speak(opts).catch(()=>{
+        nativeTTS.speak(opts).then(()=>{ if(onEnd && seq === nsSpeechSeq) onEnd(); }, ()=>{
           if(opts.voice !== undefined) nsBadNativeVoices.add(opts.voice);
           if(seq !== nsSpeechSeq || Date.now() - t0 > NS_RETRY_WINDOW_MS) return;
           delete opts.voice;
@@ -821,10 +830,10 @@ function nsSpeak(text, lang, charVoice){
           });
         });
       });
-    }catch(e){ nsWebSpeak(text, lang, charVoice); }
+    }catch(e){ nsWebSpeak(text, lang, charVoice, onEnd); }
     return;
   }
-  nsWebSpeak(text, lang, charVoice);
+  nsWebSpeak(text, lang, charVoice, onEnd);
 }
 // 말하고 있던 소리를 멈춥니다(마이크를 켜기 전 등).
 function nsStopSpeech(){
@@ -878,11 +887,13 @@ function nsPickPromptWord(n){
   if(system === 'native' && !native) system = 'sino'; // 0처럼 순우리말 이름이 없으면 한자어로 대체
   return system === 'native' ? native : sino;
 }
+function nsPromptLang(){ return nsItem().promptLang || 'ko-KR'; }
 function nsTracePromptText(){
-  return `${ns._promptWord}! 소리 내어 말해볼까요?`;
+  return nsPromptLang() === 'en-US' ? `Say, ${ns._promptWord}!` : `${ns._promptWord}! 소리 내어 말해볼까요?`;
 }
 function nsSpeakTracePrompt(){
-  nsSpeak(nsTracePromptText(), 'ko-KR');
+  // 안내가 끝나면 마이크를 미리 열어둬서, "말하기 시작"을 누르는 즉시 들을 수 있게 합니다.
+  nsSpeak(nsTracePromptText(), nsPromptLang(), null, nsWarmMic);
 }
 
 // ---------------- 2단계: 쓰는 법 데모(애니메이션, 다시보기 가능) ----------------
@@ -1011,6 +1022,7 @@ function nsRenderTraceStage(){
   const gateOn = nsMicGateActive();
   // 이번 회차에 화면/음성에서 쓸 낱말을 한 번만 뽑아둡니다(둘이 서로 다른 낱말을 말하면 안 되므로).
   ns._promptWord = nsItem().promptWord;
+  ns._speakTries = 0;
   return `
     <div class="ns-trace-head">
       <div class="ns-trace-round">✍️ 따라쓰기 ${ns.traceRound+1} / ${NS_TRACE_REPEATS}</div>
@@ -1192,7 +1204,7 @@ function nsWireTraceStage(){
       speak('먼저 말하기 버튼을 눌러요');
     });
     const repeatBtn = document.getElementById('nsRepeatPrompt');
-    if(repeatBtn) repeatBtn.addEventListener('click', nsSpeakTracePrompt);
+    if(repeatBtn) repeatBtn.addEventListener('click', ()=>{ nsStopMic(); nsMicIdle(); nsSpeakTracePrompt(); });
     // 글을 못 읽는 아이를 위해 이 단계에 들어오면 안내 음성을 자동으로 한 번 들려줍니다.
     nsSpeakTracePrompt();
   }
@@ -1224,90 +1236,214 @@ function nsWireTraceStage(){
   });
 }
 
-// ---------------- 마이크 확인(실제 발음 인식이 아니라 "소리를 냈는지"만 확인) ----------------
-// 안드로이드 웹뷰에서는 정확한 음성인식(STT)이 불안정해서, 대신 마이크 음량이 문턱값을
-// 넘는지만 확인합니다. 권한이 없거나 소리가 없어도 오래 막히지 않도록 항상 통과 경로를 둡니다.
+// ---------------- 말하기 확인 ----------------
+// 음성 인식을 쓸 수 있으면(브라우저, 또는 GogoSpeech가 들어 있는 새 APK) 실제로 무슨 말을 했는지 판독하고,
+// 쓸 수 없으면 마이크 음량이 문턱값을 넘는지("소리를 냈는지")만 확인합니다.
+// 유아 발음은 인식기가 자주 놓치므로, 몇 번 안 맞아도 막히지 않도록 항상 통과 경로를 둡니다.
+const NS_SPEAK_MAX_TRIES = 3;
+// 글자 이름만 짧게 말하면 인식기는 비슷한 소리의 낱말로 적어주는 일이 많아서(D → "dee", C → "see") 함께 인정합니다.
+const NS_LETTER_SOUNDS = {
+  A:['a','ay','eh','hey'], B:['b','be','bee'], C:['c','see','sea','si'], D:['d','dee','di'], E:['e','ee'], F:['f','ef','eff'],
+  G:['g','gee','jee','ji'], H:['h','aitch','age'], I:['i','eye','aye'], J:['j','jay'], K:['k','kay'], L:['l','el','ell','elle'],
+  M:['m','em'], N:['n','en'], O:['o','oh','owe'], P:['p','pee','pea'], Q:['q','cue','queue','kew'], R:['r','are','ar'],
+  S:['s','es','ess'], T:['t','tea','tee','ti'], U:['u','you','yu','ewe'], V:['v','vee'], W:['w','doubleu','doubleyou'],
+  X:['x','ex'], Y:['y','why'], Z:['z','zee','zi'],
+};
+// 한글 비교용: 소리가 거의 같은 글자(까/가, 에/애 등)를 하나로 모읍니다. 카/가처럼 배우는 글자 자체가 다른 것은 구분합니다.
+const NS_ONSET_FOLD = { 1:0, 4:3, 8:7, 10:9, 13:12 };             // ㄲㄸㅃㅆㅉ → ㄱㄷㅂㅅㅈ
+const NS_VOWEL_FOLD = { 5:1, 7:3, 10:15, 11:15 };                 // ㅔ→ㅐ, ㅖ→ㅒ, ㅙ·ㅚ→ㅞ
+function nsFoldHangul(str){
+  return Array.from(str).map(ch=>{
+    const c = ch.charCodeAt(0) - 0xAC00;
+    if(c < 0 || c > 11171) return ch;
+    const on = Math.floor(c / 588), vo = Math.floor((c % 588) / 28), co = c % 28;
+    return String.fromCharCode(0xAC00 + (NS_ONSET_FOLD[on] ?? on) * 588 + (NS_VOWEL_FOLD[vo] ?? vo) * 28 + co);
+  }).join('');
+}
+// 인식 결과 후보들 중 하나라도 목표 낱말로 들렸는지. "디 디 디"처럼 되풀이한 것도 맞는 것으로 봅니다.
+function nsSpeechMatches(matches, accept){
+  const targets = accept.map(a=> nsFoldHangul(String(a).toLowerCase()));
+  const isRepeat = s => targets.some(t=> s.length % t.length === 0 && t.repeat(s.length / t.length) === s);
+  return (matches || []).some(m=>{
+    const words = String(m).toLowerCase().replace(/[^0-9a-z가-힣\s]/g, ' ').split(/\s+/).filter(Boolean);
+    if(!words.length) return false;
+    const read = words.map(w=> nsFoldHangul(w));
+    // 인식기는 "오"를 "5"로 적기도 하므로, 숫자는 읽는 소리로 바꾼 것도 비교합니다.
+    const spoken = words.map(w=> nsFoldHangul(/^\d+$/.test(w) ? (NS_SINO_NAMES[+w] || w) : w));
+    if([read, spoken].some(ws=> ws.every(isRepeat) || isRepeat(ws.join('')))) return true;
+    // 두 글자 이상인 낱말은 문장 속에 들어 있어도 인정("하나요" ∋ "하나"). 영어 글자 이름은 우연히 섞이기 쉬워 제외.
+    return targets.some(t=> t.length >= 2 && /^[가-힣]+$/.test(t) && spoken.join('').includes(t));
+  });
+}
+
+let nsRecogBroken = false;   // 인식 서비스가 안 되는 것을 확인하면 이번 실행 동안은 소리 크기 확인으로 대신합니다
+let nsSpeechPlugin = null;
+let nsMicGranted = false;    // 이번 실행에서 마이크를 연 적이 있음(웹뷰는 권한 조회가 정확하지 않아 따로 기억)
+function nsRecognizerKind(){
+  if(nsRecogBroken) return null;
+  const cap = window.Capacitor;
+  if(cap && cap.isNativePlatform && cap.isNativePlatform()){
+    // 웹뷰에는 webkitSpeechRecognition이 있어도 동작하지 않으므로, 앱에서는 네이티브 플러그인만 씁니다.
+    return cap.isPluginAvailable && cap.isPluginAvailable('GogoSpeech') ? 'native' : null;
+  }
+  return (window.SpeechRecognition || window.webkitSpeechRecognition) ? 'web' : null;
+}
+// 한 번 듣기. cb = { ready(), partial(후보들), done(후보들, 오류이름|null) }. 돌려주는 함수를 부르면 조용히 취소됩니다.
+function nsRecognize(kind, lang, cb){
+  let over = false;
+  const call = (name, ...args)=>{ if(!over){ if(name === 'done') over = true; cb[name](...args); } };
+  if(kind === 'native'){
+    const plugin = nsSpeechPlugin || (nsSpeechPlugin = window.Capacitor.Plugins.GogoSpeech || window.Capacitor.registerPlugin('GogoSpeech'));
+    const subs = [ plugin.addListener('ready', ()=> call('ready')), plugin.addListener('partial', r=> call('partial', r.matches)) ];
+    const drop = ()=> subs.forEach(s=> Promise.resolve(s).then(h=> h.remove()).catch(()=>{}));
+    plugin.listen({ lang }).then(r=>{ drop(); call('done', r.matches || [], r.error || null); }, ()=>{ drop(); call('done', [], 'unavailable'); });
+    return ()=>{ if(over) return; over = true; plugin.cancel().catch(()=>{}); };
+  }
+  const rec = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  rec.lang = lang; rec.interimResults = true; rec.maxAlternatives = 5;
+  rec.onaudiostart = ()=> call('ready');
+  rec.onresult = (e)=>{
+    const r = e.results[e.results.length - 1], list = Array.from(r).map(a=> a.transcript);
+    if(r.isFinal) call('done', list, null); else call('partial', list);
+  };
+  rec.onerror = (e)=> call('done', [], e.error || 'error');
+  rec.onend = ()=> call('done', [], 'no-speech');
+  try{ rec.start(); }catch(e){ setTimeout(()=> call('done', [], 'unavailable'), 0); }
+  return ()=>{ over = true; try{ rec.abort(); }catch(e){} };
+}
+
+function nsMicHint(text){ const h = document.getElementById('nsMicHint'); if(h) h.textContent = text; }
+function nsMicIdle(){
+  const b = document.getElementById('nsMicBtn');
+  if(b){ b.disabled = false; b.classList.remove('listening'); b.textContent = '🎙️ 말하기 시작'; }
+}
+function nsMicListening(){
+  const b = document.getElementById('nsMicBtn');
+  if(b){ b.classList.add('listening'); b.textContent = '👂 지금 말해요!'; }
+  nsMicHint('🎤 듣고 있어요');
+}
+function nsMicPass(text){
+  nsMicHint(text);
+  nsStopMic();
+  playChime('pop');
+  nsUnlockTrace();
+}
 function nsStartMicCheck(){
-  const hint = document.getElementById('nsMicHint');
   const micBtn = document.getElementById('nsMicBtn');
   if(micBtn) micBtn.disabled = true;
+  nsStopSpeech();   // 안내 음성이 마이크에 섞이지 않게 먼저 멈춤
+  const kind = ns.settings.judge !== false ? nsRecognizerKind() : null;
+  if(kind) nsStartSpeechJudge(kind); else nsStartVolumeCheck();
+}
+
+// ---- 실제 발음 판독 ----
+function nsStartSpeechJudge(kind){
+  nsStopMic();   // 미리 열어둔 마이크가 있으면 인식기에 양보
+  const run = ns._micRun, it = nsItem(), accept = it.accept || [ns._promptWord];
+  const alive = ()=> run === ns._micRun && nsIsActive();
+  let ready = false, watchdog = null;
+  nsMicHint('🎤 마이크를 켜고 있어요');
+  // 인식기가 응답 없이 멈추면: 아예 시작을 못 했으면 음량 확인으로, 듣던 중이었으면 "못 들었어요"로 처리
+  const arm = (ms)=>{ clearTimeout(watchdog); watchdog = setTimeout(()=>{ if(alive()) finish([], ready ? 'no-speech' : 'unavailable'); }, ms); };
+  const finish = (matches, error)=>{
+    clearTimeout(watchdog);
+    if(!alive()) return;
+    if(ns._recogCancel){ const c = ns._recogCancel; ns._recogCancel = null; c(); }
+    if(nsSpeechMatches(matches, accept)){ nsMicPass('아주 잘했어요! 👍'); return; }
+    if(error === 'not-allowed'){
+      toast('마이크 권한이 꺼져 있어요! 그냥 써볼까요?');
+      nsUnlockTrace();
+      return;
+    }
+    if(error && error !== 'no-speech'){
+      // 인터넷이 없거나 인식 서비스가 없는 기기: 이번엔 바로 음량 확인으로 이어서 진행
+      // (취소됨·인식기가 잠깐 바쁨은 일시적인 것이라 다음번엔 다시 인식을 시도)
+      if(!/^(aborted|error-5|error-8)$/.test(error)) nsRecogBroken = true;
+      nsStartVolumeCheck();
+      return;
+    }
+    ns._speakTries++;
+    if(ns._speakTries >= NS_SPEAK_MAX_TRIES){ nsMicPass('괜찮아요, 이제 써볼까요!'); return; }
+    nsMicIdle();
+    const heard = matches && matches[0];
+    nsMicHint(heard ? `"${heard}"(으)로 들렸어요. 잘 듣고 한 번 더 말해봐요!` : '잘 안 들렸어요. 한 번 더 말해봐요!');
+    nsSpeakTracePrompt();
+  };
+  arm(kind === 'native' ? 20000 : 15000);   // 처음엔 권한 창에 답하는 시간까지 기다림
+  ns._recogCancel = nsRecognize(kind, nsPromptLang(), {
+    ready(){ if(!alive()) return; ready = true; nsMicListening(); arm(8000); },
+    partial(m){ if(alive() && nsSpeechMatches(m, accept)) finish(m, null); },   // 말하는 도중에 맞으면 끝까지 안 기다림
+    done: finish,
+  });
+}
+
+// ---- 소리 크기만 확인 ----
+// 에코 제거·잡음 제거를 켜면 안드로이드가 소리를 통화용 경로로 바꾸느라 마이크가 늦게 켜지고 안내 음성도 이상하게 들려서 모두 끕니다.
+const NS_MIC_AUDIO = { echoCancellation:false, noiseSuppression:false, autoGainControl:false };
+function nsOpenMic(){
+  if(!ns._micOpen) ns._micOpen = navigator.mediaDevices.getUserMedia({ audio: NS_MIC_AUDIO });
+  return ns._micOpen;
+}
+// 이미 허용한 기기에서만 미리 엽니다(누르지도 않았는데 권한 창이 뜨지 않게). 쓰기로 넘어가거나 화면을 나가면 꺼집니다.
+function nsWarmMic(){
+  if(ns.stage !== 'trace' || !document.getElementById('nsGateCover')) return;
+  if(ns.settings.judge !== false && nsRecognizerKind()) return;
+  if(!navigator.mediaDevices) return;
+  const run = ns._micRun;
+  const granted = nsMicGranted ? Promise.resolve(true)
+    : navigator.permissions ? navigator.permissions.query({ name:'microphone' }).then(p=> p.state === 'granted') : Promise.resolve(false);
+  granted.then(ok=>{
+    if(!ok || run !== ns._micRun || !nsIsActive()) return;
+    const open = nsOpenMic();
+    open.catch(()=>{ if(ns._micOpen === open) ns._micOpen = null; });
+  }).catch(()=>{});
+}
+function nsStartVolumeCheck(){
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
     toast('이 화면에서는 마이크를 쓸 수 없어요, 그냥 써볼까요!');
-    if(hint) hint.textContent = '마이크가 지원되지 않는 환경이에요.';
     nsUnlockTrace();
     return;
   }
-  // 안내 음성이 나오는 도중에 마이크를 켜면 안드로이드가 소리 경로를 통화용으로 바꾸면서 음성이
-  // 잠깐 이상하게 들렸다가 끊길 수 있어서, 먼저 말을 멈추고 아주 잠깐 기다린 뒤 마이크를 켭니다.
-  nsStopSpeech();
-  const askedAt = performance.now() + 300;
-  new Promise(r=> setTimeout(r, 300)).then(()=> navigator.mediaDevices.getUserMedia({audio:true})).then(stream=>{
-    if(!nsIsActive()){ stream.getTracks().forEach(t=>t.stop()); return; }
-    ns._micStream = stream;
+  nsMicHint('🎤 마이크를 켜고 있어요');
+  const run = ns._micRun, askedAt = performance.now();
+  nsOpenMic().then(stream=>{
+    nsMicGranted = true;
+    if(run !== ns._micRun) return;   // 여는 사이 다른 단계로 넘어감(스트림은 nsStopMic이 정리)
+    if(!nsIsActive()){ nsStopMic(); return; }
     let actx;
-    try{ actx = new (window.AudioContext||window.webkitAudioContext)(); }
-    catch(e){ nsStopMic(); if(hint) hint.textContent = '마이크를 쓸 수 없어요, 그냥 써볼까요!'; nsUnlockTrace(); return; }
-    ns._micCtx = actx;
-    const src = actx.createMediaStreamSource(stream);
+    try{ actx = ns._micCtx = new (window.AudioContext||window.webkitAudioContext)(); }
+    catch(e){ nsStopMic(); toast('마이크를 쓸 수 없어요, 그냥 써볼까요!'); nsUnlockTrace(); return; }
+    if(actx.state === 'suspended') actx.resume().catch(()=>{});
     const analyser = actx.createAnalyser();
     analyser.fftSize = 512;
-    src.connect(analyser);
-    const data = new Uint8Array(analyser.frequencyBinCount);
-    let elapsed = 0;
-    // 처음 잠깐은 "조용한 상태의 잡음 크기(바닥소음)"만 측정하고, 그보다 확실히 커야 통과되게
-    // 합니다. 같은 세션 안에서는 한 번 잰 값을 재사용해 두 번째부터는 바로 시작합니다.
-    const CALIBRATE_FRAMES = 10;
-    const cachedFloor = ns._noiseFloorCached;
-    let calibSamples = [];
-    let noiseFloor = cachedFloor != null ? cachedFloor : 0.02;
-    let sustained = 0;
-    const SUSTAIN_NEEDED = 6; // 약 0.1초 이상 계속 커야 "말했다"로 인정 (순간적인 딸깍 소리 등 오탐 방지)
-    if(hint) hint.textContent = cachedFloor != null ? '🎤 지금 말해볼까요?' : '잠깐만요... 🤫';
-    function tick(){
+    actx.createMediaStreamSource(stream).connect(analyser);
+    const data = new Float32Array(analyser.fftSize);
+    // 따로 "조용히" 재는 시간 없이 바로 듣습니다. 바닥소음은 듣는 동안 조용할 땐 빨리, 시끄러울 땐 천천히 따라갑니다.
+    const startedAt = performance.now();
+    let floor = 0.012, loudSince = null;
+    nsMicListening();
+    (function tick(){
+      if(run !== ns._micRun) return;
       if(!nsIsActive()){ nsStopMic(); return; }
-      analyser.getByteTimeDomainData(data);
+      const now = performance.now();
+      analyser.getFloatTimeDomainData(data);
       let sum = 0;
-      for(let i=0;i<data.length;i++){ const v = (data[i]-128)/128; sum += v*v; }
+      for(let i=0;i<data.length;i++) sum += data[i]*data[i];
       const rms = Math.sqrt(sum/data.length);
-      elapsed++;
-
-      if(cachedFloor == null && elapsed <= CALIBRATE_FRAMES){
-        calibSamples.push(rms);
-        if(elapsed === CALIBRATE_FRAMES){
-          const avg = calibSamples.reduce((a,b)=>a+b,0) / calibSamples.length;
-          noiseFloor = avg;
-          ns._noiseFloorCached = avg;
-          if(hint) hint.textContent = '🎤 지금 말해볼까요?';
-        }
-        ns._micRAF = requestAnimationFrame(tick);
-        return;
-      }
-
-      const threshold = Math.max(noiseFloor * 2.6, 0.09);
-      if(rms > threshold) sustained++; else sustained = 0;
-
-      if(sustained >= SUSTAIN_NEEDED){
-        if(hint) hint.textContent = '아주 잘 들렸어요! 👍';
-        nsStopMic();
-        playChime('pop');
-        nsUnlockTrace();
-        return;
-      }
-      if(elapsed > CALIBRATE_FRAMES + 300){ // 약 5초 넘게 못 들으면 막히지 않게 그냥 통과
-        if(hint) hint.textContent = '괜찮아요, 그냥 써볼까요!';
-        nsStopMic();
-        nsUnlockTrace();
-        return;
-      }
+      const loud = rms > Math.max(floor * 2.6, 0.04);
+      floor += (rms - floor) * (rms < floor ? 0.2 : 0.01);
+      if(!loud) loudSince = null; else if(loudSince === null) loudSince = now;
+      // 0.12초 이상 이어져야 "말했다"로 인정(딸깍 소리, 방금 멈춘 안내 음성의 끝소리 제외)
+      if(loudSince !== null && now - loudSince > 120){ nsMicPass('아주 잘 들렸어요! 👍'); return; }
+      if(now - startedAt > 5000){ nsMicPass('괜찮아요, 그냥 써볼까요!'); return; }
       ns._micRAF = requestAnimationFrame(tick);
-    }
-    tick();
+    })();
   }).catch(()=>{
+    if(run !== ns._micRun) return;
+    ns._micOpen = null;
     // 아주 빨리 실패했다면(권한 팝업이 뜰 새도 없이) 앱의 마이크 권한이 꺼져 있을 가능성이 큽니다.
     const tooFast = (performance.now() - askedAt) < 250;
-    const msg = tooFast ? '마이크 권한이 꺼져 있어요! (앱을 새로 설치했다면 다시 열 때 허용해주세요)' : '마이크를 쓸 수 없어요, 그냥 써볼까요!';
-    toast(msg);
-    if(hint) hint.textContent = msg;
+    toast(tooFast ? '마이크 권한이 꺼져 있어요! (앱을 새로 설치했다면 다시 열 때 허용해주세요)' : '마이크를 쓸 수 없어요, 그냥 써볼까요!');
     nsUnlockTrace();
   });
 }
@@ -1320,9 +1456,11 @@ function nsUnlockTrace(){
   if(gate){ gate.style.display = 'none'; }
 }
 function nsStopMic(){
+  ns._micRun++;
   if(ns._micRAF){ cancelAnimationFrame(ns._micRAF); ns._micRAF = null; }
-  if(ns._micStream){ ns._micStream.getTracks().forEach(t=>t.stop()); ns._micStream = null; }
+  if(ns._micOpen){ ns._micOpen.then(st=> st.getTracks().forEach(t=>t.stop()), ()=>{}); ns._micOpen = null; }
   if(ns._micCtx){ try{ ns._micCtx.close(); }catch(e){} ns._micCtx = null; }
+  if(ns._recogCancel){ const c = ns._recogCancel; ns._recogCancel = null; c(); }
 }
 
 // ---------------- 듣고 고르기 퀴즈: 방금 배운 글자를 소리로 듣고 셋 중에서 고릅니다 ----------------
@@ -1467,6 +1605,10 @@ function openNumStudySettings(){
         <label class="ns-settings-toggle"><input type="radio" name="nsMic" value="every" ${mic==='every'?'checked':''}> 매번</label>
         <label class="ns-settings-toggle"><input type="radio" name="nsMic" value="once" ${mic==='once'?'checked':''}> 글자마다 한 번만</label>
         <label class="ns-settings-toggle"><input type="radio" name="nsMic" value="off" ${mic==='off'?'checked':''}> 끄기</label>
+        <label class="ns-settings-toggle"><input type="checkbox" id="nsJudgeToggle" ${ns.settings.judge!==false?'checked':''}> 🗣️ 실제 발음 확인 (음성 인식)</label>
+        <div class="ns-settings-note">${nsRecognizerKind()
+          ? '※ 말소리는 기기의 음성 인식 서비스(구글 등)로 보내질 수 있어요. 끄면 소리를 냈는지만 확인해요.'
+          : '※ 지금은 음성 인식을 쓸 수 없어서 소리를 냈는지만 확인해요. (설치한 앱이라면 새 버전이 필요해요)'}</div>
       </div>
       <div class="ns-settings-row" style="justify-content:flex-start; margin-top:12px;">
         <label class="ns-settings-toggle"><input type="checkbox" id="nsQuizToggle" ${ns.settings.quiz!==false?'checked':''}> 👂 듣고 고르기 퀴즈</label>
@@ -1484,6 +1626,8 @@ function openNumStudySettings(){
       ns.settings.mode = modeInput ? modeInput.value : 'sequential';
       const micInput = document.querySelector('input[name="nsMic"]:checked');
       ns.settings.micMode = micInput ? micInput.value : 'every';
+      const judgeInput = document.getElementById('nsJudgeToggle');
+      ns.settings.judge = judgeInput ? judgeInput.checked : true;
       if(isHangul){
         const nameInput = document.getElementById('nsChildName');
         if(nameInput) ns.settings.childName = nameInput.value.trim().slice(0, 5);

@@ -9,6 +9,7 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
   @Override
   public void onCreate(Bundle savedInstanceState) {
+    registerPlugin(GogoSpeechPlugin.class); // 공부모드 발음 확인(super.onCreate 전에 등록해야 함)
     super.onCreate(savedInstanceState);
     hideSystemBars();
   }

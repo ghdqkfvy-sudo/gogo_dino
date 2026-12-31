@@ -420,6 +420,8 @@ button.pill:disabled{opacity:.4; cursor:default;}
   display:flex; flex-direction:column; align-items:center; gap:10px; background:var(--surface-soft);
   border-radius:18px; padding:16px; width:100%;
 }
+.ns-mic-gate .pill.listening{opacity:1; background:#ff5d73; color:#fff; animation:nsListen 1s ease-in-out infinite;}
+@keyframes nsListen{50%{transform:scale(1.05); box-shadow:0 0 0 10px rgba(255,93,115,.22);}}
 .ns-mic-hint{font-size:12.5px; opacity:.7; min-height:16px;}
 /* 쓰기 칸을 화면 높이에 맞춰 줄여서(가로세로 비율 유지) "다 썼어요" 버튼이 화면 밖으로 밀리지 않게 합니다. */
 .ns-trace-wrap{position:relative; width:min(300px, calc((100dvh - 350px) * 300 / 420)); min-width:170px; max-width:100%; transition:opacity .25s;}
