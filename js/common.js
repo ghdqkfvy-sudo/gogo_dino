@@ -293,6 +293,9 @@ const CHARACTERS = [
   {id:'punch',   name:'펀치',   src:'characters/punch.jpg',   vehicleSrc:'characters/punch_v.jpg',   franchise:'gogodino', team:'heavy'},  // 롤러
   // 경찰팀 헬리(헬리콥터). 로보카폴리의 헬리(id:'helly')와는 다른 캐릭터라 id를 따로 씁니다.
   {id:'police_helly', name:'헬리', src:'characters/police_helly.jpg', vehicleSrc:'characters/police_helly_v.jpg', franchise:'gogodino', team:'police'},
+  {id:'velly',   name:'벨리',   src:'characters/velly.jpg',   vehicleSrc:'characters/velly_v.jpg',   franchise:'gogodino', team:'police'},  // 경찰 오토바이
+  {id:'dani',    name:'다니',   src:'characters/dani.jpg',    vehicleSrc:'characters/dani_v.jpg',    franchise:'gogodino', team:'police'},  // 경찰차
+  {id:'juni',    name:'주니',   src:'characters/juni.jpg',    vehicleSrc:'characters/juni_v.jpg',    franchise:'gogodino', team:'police'},  // 경찰 트럭
   // 로보카폴리 4종 - 2026-11-16 보호자가 준 새 기본 모습 도안으로 교체(ver:2), 헬리 변신 도안 추가.
   // ver: 기본 모습 도안을 바꾸면 숫자를 올립니다. 예전 도안으로 칠하던 그림은 선이 어긋나므로 "이어서 칠하기" 대신 새로 칠합니다.
   // src 뒤의 ?v= 는 기기/브라우저에 남은 예전 그림 파일 대신 새 파일을 받게 하려는 표시입니다.
@@ -360,6 +363,9 @@ const CHARACTER_VOICES = {
   trixie:{ pitch:1.5,  rate:1.05, variant:0, gender:'female' },  // 트릭시 - 중장비팀(덤프트럭), 여성 캐릭터
   punch: { pitch:0.75, rate:0.9,  variant:3 },                   // 펀치 - 중장비팀(롤러), 듬직하게
   police_helly:{ pitch:1.1, rate:1.05, variant:0 },              // 헬리 - 경찰팀(헬리콥터)
+  velly: { pitch:1.35, rate:1.1,  variant:1, gender:'female' },  // 벨리 - 경찰팀(오토바이), 여성 캐릭터
+  dani:  { pitch:1.5,  rate:1.0,  variant:2, gender:'female' },  // 다니 - 경찰팀(경찰차), 여성 캐릭터
+  juni:  { pitch:0.85, rate:0.95, variant:3 },                   // 주니 - 경찰팀(트럭), 듬직하게
   poli:  { pitch:1.0,  rate:0.95, variant:0 },
   roy:   { pitch:0.7,  rate:0.85, variant:3 },                   // 로이 - 큰 소방차
   amber: { pitch:1.5,  rate:0.9,  variant:1, gender:'female' },  // 엠버 - 여성 캐릭터
@@ -387,6 +393,9 @@ const CHARACTER_LINES = {
   trixie:  ['안녕! 나는 트릭시야', '중장비팀 출동!', '흙이랑 돌을 가득 실어 나를게!', '와르르! 짐 내리기 끝!', '무거운 짐도 내가 다 옮길게!'],
   punch:   ['안녕! 나는 펀치야', '중장비팀 출동!', '롤러로 꾹꾹 눌러서 길을 평평하게!', '울퉁불퉁한 길은 나한테 맡겨!', '쿵쿵, 힘이 넘친다!'],
   police_helly: ['안녕! 나는 헬리야', '경찰팀 출동!', '두두두두, 하늘로 날아오른다!', '하늘에서 순찰 중이야!', '도움이 필요하면 바로 날아갈게!'],
+  velly:   ['안녕! 나는 벨리야', '부릉부릉, 오토바이 출동!', '좁은 길도 쌩쌩 달려갈게!', '헬멧은 꼭 써야 해!', '내가 제일 빨리 도착할 거야!'],
+  dani:    ['안녕! 나는 다니야', '삐뽀삐뽀! 경찰차가 나가신다!', '찡긋! 나만 믿어!', '횡단보도에서는 손을 번쩍!', '길을 잃으면 내가 도와줄게!'],
+  juni:    ['안녕! 나는 주니야', '튼튼한 경찰 트럭 출동!', '친구들, 모두 내 뒤에 타!', '무거운 것도 척척 실어 줄게!', '안전은 내가 지킬게!'],
   dorothy: ['안녕! 나는 도로시야', '중장비팀 출동!', '불도저로 길을 만들어 줄게!', '울퉁불퉁한 길도 내가 평평하게!', '같이 치우면 금방이야!'],
   peri:  ['안녕! 나는 페리야', '다친 친구는 내가 도와줄게', '같이 놀자!', '삐뽀삐뽀, 페리 출동!', '모두 건강하게 지내자'],
   helly: ['안녕! 나는 헬리야', '프로펠러가 빙글빙글!', '하늘에서 내려다볼까?', '높이높이 날아가자', '위에서 보면 다 보여!'],
