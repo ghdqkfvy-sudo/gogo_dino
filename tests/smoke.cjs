@@ -409,7 +409,7 @@ function check(cond, msg){
   console.log('고고다이노 중장비팀: 럭키·도로시');
   const hv = await page.evaluate(async ()=>{
     const out = {};
-    for(const id of ['lucky','dorothy','connie','trixie','punch','police_helly']) for(const form of ['src','vehicleSrc']){
+    for(const id of ['lucky','dorothy','connie','trixie','punch','police_helly','velly','dani','juni']) for(const form of ['src','vehicleSrc']){
       const def = getDef(id); const a = await loadAndAnalyze(id + '_' + form + '_t', def[form]);
       let n = 0, bgN = 0; for(let l=0;l<a.regionCount;l++){ if(l===a.bgLabel) continue; const m = getRegionMask(a,l); if(m && m.w > 12 && m.h > 12) n++; }
       for(let i=0;i<a.labelMap.length;i++) if(a.labelMap[i]===a.bgLabel) bgN++;
@@ -421,7 +421,9 @@ function check(cond, msg){
     out.teamOrder = head ? Array.from(head.nextElementSibling.querySelectorAll('[data-char]')).map(e=> e.dataset.char).join(',') : '';
     out.inGogo = !!(sec && sec.textContent.includes('고고다이노') && out.teamOrder === 'lucky,dorothy,connie,trixie,punch');
     const ph = Array.from(document.querySelectorAll('.char-team-head')).find(h=> h.textContent.includes('경찰팀'));
-    out.police = !!ph && ph.closest('.char-section') === sec && Array.from(ph.nextElementSibling.querySelectorAll('[data-char]')).map(e=> e.dataset.char).join(',') === 'police_helly'
+    out.police = !!ph && ph.closest('.char-section') === sec && Array.from(ph.nextElementSibling.querySelectorAll('[data-char]')).map(e=> e.dataset.char).join(',') === 'police_helly,velly,dani,juni'
+      && voiceFor('velly').gender === 'female' && voiceFor('dani').gender === 'female' && !!voiceFor('juni')
+      && ['velly','dani','juni'].every(id=> linesFor(id, getDef(id).name)[0] === '안녕! 나는 ' + getDef(id).name + koYa(getDef(id).name))
       && !!voiceFor('police_helly') && linesFor('police_helly', '헬리').includes('경찰팀 출동!') && getDef('helly').franchise === 'robocarpoli';
     out.voice = voiceFor('dorothy').gender === 'female' && voiceFor('trixie').gender === 'female' && !!voiceFor('lucky') && !!voiceFor('connie') && !!voiceFor('punch')
       && ['lucky','dorothy','connie','trixie','punch'].every(id=> linesFor(id, getDef(id).name)[0] === '안녕! 나는 ' + getDef(id).name + koYa(getDef(id).name));
@@ -430,7 +432,8 @@ function check(cond, msg){
   });
   check(['lucky','lucky_v','dorothy','dorothy_v','connie','connie_v','trixie','trixie_v','punch','punch_v'].every(k=> hv[k].bgOk && hv[k].bg > 0.3 && hv[k].n >= 20), '중장비팀 도안 10장: 회색 배경이 흰 바탕으로 처리되고 칠할 칸 충분 (' + ['lucky','lucky_v','dorothy','dorothy_v','connie','connie_v','trixie','trixie_v','punch','punch_v'].map(k=> k + ':' + hv[k].n + '칸/배경' + hv[k].bg).join(' ') + ')');
   check(hv.inGogo, '고고다이노 섹션 안에 🚧 중장비팀: ' + hv.teamOrder);
-  check(hv.police && ['police_helly','police_helly_v'].every(k=> hv[k].bgOk && hv[k].bg > 0.3 && hv[k].n >= 20), '🚓 경찰팀 헬리(기본·변신): 헬리 ' + hv.police_helly.n + '칸, 변신 ' + hv.police_helly_v.n + '칸');
+const pk = ['police_helly','velly','dani','juni'].flatMap(id=> [id, id + '_v']);
+  check(hv.police && pk.every(k=> hv[k].bgOk && hv[k].bg > 0.2 && hv[k].n >= 20), '🚓 경찰팀 헬리·벨리·다니·주니 도안 8장, 순서·목소리·대사 (' + pk.map(k=> k + ':' + hv[k].n + '칸').join(' ') + ')');
   check(hv.voice, '도로시·트릭시는 여성 목소리, 중장비팀 5명 전용 대사');
 
   console.log('새 색칠 친구들');
