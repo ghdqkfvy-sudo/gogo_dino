@@ -417,7 +417,7 @@ const STUDY_SUBJECTS = {
         glyph: lower ? lo : it.glyph, quizSay: it.glyph, quizLang:'en-US',
         chips: [`<span class="ns-name-chip">${it.glyph} ${lo}</span>`],
         speakText: it.glyph, speakLang:'en-US',
-        promptWord: it.glyph, promptLang:'en-US', accept: NS_LETTER_SOUNDS[it.glyph],
+        promptWord: it.glyph, promptLang:'en-US', accept: nsLetterAccept(it.glyph),
         strokes: lower ? ENGLISH_LOWER_STROKES[lo] : it.strokes, demoWidth: 12,
       };
     },
@@ -1240,18 +1240,21 @@ function nsWireTraceStage(){
 // 음성 인식을 쓸 수 있으면(브라우저, 또는 GogoSpeech가 들어 있는 새 APK) 실제로 무슨 말을 했는지 판독하고,
 // 쓸 수 없으면 마이크 음량이 문턱값을 넘는지("소리를 냈는지")만 확인합니다.
 // 유아 발음은 인식기가 자주 놓치므로, 몇 번 안 맞아도 막히지 않도록 항상 통과 경로를 둡니다.
-const NS_SPEAK_MAX_TRIES = 3;
+const NS_SPEAK_MAX_TRIES = 2;   // 한 번 안 맞으면 다시 들려주고, 두 번째엔 그냥 통과
 // 글자 이름만 짧게 말하면 인식기는 비슷한 소리의 낱말로 적어주는 일이 많아서(D → "dee", C → "see") 함께 인정합니다.
 const NS_LETTER_SOUNDS = {
-  A:['a','ay','eh','hey'], B:['b','be','bee'], C:['c','see','sea','si'], D:['d','dee','di'], E:['e','ee'], F:['f','ef','eff'],
+  A:['a','ay','eh','hey'], B:['b','be','bee'], C:['c','see','sea','si'], D:['d','dee','di','the'], E:['e','ee'], F:['f','ef','eff'],
   G:['g','gee','jee','ji'], H:['h','aitch','age'], I:['i','eye','aye'], J:['j','jay'], K:['k','kay'], L:['l','el','ell','elle'],
   M:['m','em'], N:['n','en'], O:['o','oh','owe'], P:['p','pee','pea'], Q:['q','cue','queue','kew'], R:['r','are','ar'],
   S:['s','es','ess'], T:['t','tea','tee','ti'], U:['u','you','yu','ewe'], V:['v','vee'], W:['w','doubleu','doubleyou'],
   X:['x','ex'], Y:['y','why'], Z:['z','zee','zi'],
 };
-// 한글 비교용: 소리가 거의 같은 글자(까/가, 에/애 등)를 하나로 모읍니다. 카/가처럼 배우는 글자 자체가 다른 것은 구분합니다.
-const NS_ONSET_FOLD = { 1:0, 4:3, 8:7, 10:9, 13:12 };             // ㄲㄸㅃㅆㅉ → ㄱㄷㅂㅅㅈ
-const NS_VOWEL_FOLD = { 5:1, 7:3, 10:15, 11:15 };                 // ㅔ→ㅐ, ㅖ→ㅒ, ㅙ·ㅚ→ㅞ
+// 아이들이 흔히 섞어 내는(또는 인식기가 자주 헷갈리는) 비슷한 소리의 글자도 맞는 것으로 봅니다.
+const NS_LETTER_NEAR = { B:'PVD', C:'SZ', D:'TBG', F:'S', G:'JDZ', J:'GZ', K:'J', L:'R', M:'N', N:'M', P:'BT', Q:'U', R:'L', S:'FXC', T:'DP', V:'B', X:'S', Z:'GCJ' };
+function nsLetterAccept(g){ return [g].concat(Array.from(NS_LETTER_NEAR[g] || '')).flatMap(l=> NS_LETTER_SOUNDS[l]); }
+// 한글 비교용: 유아가 구분해 내기 어려운 소리(가/까/카, 어/오, 으/우, 에/애 등)를 하나로 모아 느슨하게 비교합니다.
+const NS_ONSET_FOLD = { 1:0, 15:0, 4:3, 16:3, 8:7, 17:7, 10:9, 13:12, 14:12 };   // ㄲㅋ→ㄱ ㄸㅌ→ㄷ ㅃㅍ→ㅂ ㅆ→ㅅ ㅉㅊ→ㅈ
+const NS_VOWEL_FOLD = { 5:1, 7:3, 10:15, 11:15, 4:8, 6:12, 18:13 };               // ㅔ→ㅐ ㅖ→ㅒ ㅙㅚ→ㅞ ㅓ→ㅗ ㅕ→ㅛ ㅡ→ㅜ
 function nsFoldHangul(str){
   return Array.from(str).map(ch=>{
     const c = ch.charCodeAt(0) - 0xAC00;
@@ -1260,9 +1263,13 @@ function nsFoldHangul(str){
     return String.fromCharCode(0xAC00 + (NS_ONSET_FOLD[on] ?? on) * 588 + (NS_VOWEL_FOLD[vo] ?? vo) * 28 + co);
   }).join('');
 }
-// 인식 결과 후보들 중 하나라도 목표 낱말로 들렸는지. "디 디 디"처럼 되풀이한 것도 맞는 것으로 봅니다.
+function nsDropCoda(str){   // 받침을 뺀 소리(둘 → 두)
+  return Array.from(str).map(ch=>{ const c = ch.charCodeAt(0) - 0xAC00; return c < 0 || c > 11171 ? ch : String.fromCharCode(0xAC00 + c - c % 28); }).join('');
+}
+// 인식 결과 후보들 중 하나라도 목표 낱말과 비슷하게 들렸는지. 되풀이한 말("디 디 디"), 다른 말이 섞인 것,
+// 받침을 빼먹은 것("두" → 둘)도 맞는 것으로 봅니다.
 function nsSpeechMatches(matches, accept){
-  const targets = accept.map(a=> nsFoldHangul(String(a).toLowerCase()));
+  const targets = Array.from(new Set(accept.flatMap(a=>{ const t = nsFoldHangul(String(a).toLowerCase()); return [t, nsDropCoda(t)]; })));
   const isRepeat = s => targets.some(t=> s.length % t.length === 0 && t.repeat(s.length / t.length) === s);
   return (matches || []).some(m=>{
     const words = String(m).toLowerCase().replace(/[^0-9a-z가-힣\s]/g, ' ').split(/\s+/).filter(Boolean);
@@ -1270,9 +1277,9 @@ function nsSpeechMatches(matches, accept){
     const read = words.map(w=> nsFoldHangul(w));
     // 인식기는 "오"를 "5"로 적기도 하므로, 숫자는 읽는 소리로 바꾼 것도 비교합니다.
     const spoken = words.map(w=> nsFoldHangul(/^\d+$/.test(w) ? (NS_SINO_NAMES[+w] || w) : w));
-    if([read, spoken].some(ws=> ws.every(isRepeat) || isRepeat(ws.join('')))) return true;
-    // 두 글자 이상인 낱말은 문장 속에 들어 있어도 인정("하나요" ∋ "하나"). 영어 글자 이름은 우연히 섞이기 쉬워 제외.
-    return targets.some(t=> t.length >= 2 && /^[가-힣]+$/.test(t) && spoken.join('').includes(t));
+    if([read, spoken].some(ws=> ws.some(isRepeat) || isRepeat(ws.join('')))) return true;
+    // 한글은 그 소리로 시작하는 말("가방" → 가)이나, 두 글자 이상이면 문장 속에 들어 있는 것("하나요" → 하나)도 인정.
+    return targets.some(t=> /^[가-힣]+$/.test(t) && (spoken.some(w=> w.startsWith(t)) || (t.length >= 2 && spoken.join('').includes(t))));
   });
 }
 
