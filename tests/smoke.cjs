@@ -683,9 +683,10 @@ function check(cond, msg){
     out.us = pick([ v('en-au-x-aub-local','en-AU',true), v('en-in-x-ena-local','en-IN',true), v('en-us-x-tpf-network','en-US',false), v('en-us-x-iob-local','en_US',true), v('en-us-x-sfg-local','en-US',true) ]);
     out.noUs = pick([ v('en-gb-x-gba-local','en-GB',true), v('en-in-x-ena-local','en-IN',true) ]);
     // 판독 규칙
-    const m = nsSpeechMatches, L = NS_LETTER_SOUNDS;
-    out.yes = [ m(['Dee'], L.D), m(['x','D D D'], L.D), m(['double u'], L.W), m(['see'], L.C), m(['5'], ['오']), m(['까'], ['가']), m(['하나요'], ['하나','일','1']), m(['둘 둘'], ['둘','이','2']) ];
-    out.no = [ m(['dog'], L.D), m(['tea'], L.D), m(['카'], ['가']), m(['고양이'], ['둘','이','2']), m([], L.D), m([''], L.D) ];
+    const m = nsSpeechMatches, L = new Proxy({}, { get:(_, k)=> nsLetterAccept(k) });
+    out.yes = [ m(['Dee'], L.D), m(['x','D D D'], L.D), m(['double u'], L.W), m(['see'], L.C), m(['5'], ['오']), m(['까'], ['가']), m(['하나요'], ['하나','일','1']), m(['둘 둘'], ['둘','이','2']),
+      m(['tea'], L.D), m(['um the'], L.D), m(['카'], ['가']), m(['가방'], ['가']), m(['두'], ['둘']), m(['오'], ['어']) ];
+    out.no = [ m(['dog'], L.D), m(['why'], L.D), m(['나'], ['가']), m(['고양이'], ['둘','이','2']), m([], L.D), m([''], L.D) ];
     // 화면 흐름: 가짜 인식기로 틀림 → 다시 → 말하는 도중 맞음
     const realA = window.SpeechRecognition, realW = window.webkitSpeechRecognition, realSpeak = nsSpeak;
     const said = [], recs = [];
@@ -700,12 +701,12 @@ function check(cond, msg){
     const btn = ()=> document.getElementById('nsMicBtn'), locked = ()=> !!document.getElementById('nsGateCover');
     btn().click(); out.startedNow = recs.length === 1 && recs[0].lang === 'en-US';
     recs[0].onaudiostart(); out.listening = btn().classList.contains('listening');
-    send(recs[0], 'tea', true);
-    out.wrong = locked() && !btn().disabled && document.getElementById('nsMicHint').textContent.includes('tea');
+    send(recs[0], 'why', true);
+    out.wrong = locked() && !btn().disabled && document.getElementById('nsMicHint').textContent.includes('why');
     btn().click(); recs[1].onaudiostart(); send(recs[1], 'dee', false); out.right = !locked() && recs[1].aborted === true;
     // 계속 안 맞아도 세 번째엔 통과
     nsGoStage('trace');
-    for(let i=0;i<3;i++){ btn().click(); send(recs[recs.length-1], 'tea', true); }
+    for(let i=0;i<2;i++){ btn().click(); send(recs[recs.length-1], 'why', true); }
     out.never = !locked();
     // 화면을 떠난 뒤 늦게 온 결과는 무시
     nsGoStage('trace'); btn().click(); const late = recs[recs.length-1]; nsGoStage('trace'); send(late, 'dee', true); out.late = locked();
@@ -730,7 +731,7 @@ function check(cond, msg){
   check(en.yes.every(Boolean) && !en.no.some(Boolean), '발음 판독 규칙 (맞음 ' + en.yes + ' / 틀림 ' + en.no + ')');
   check(!/Dog|디/.test(en.card) && en.reveal === 'en-US:D' && en.prompt === 'en-US:Say, D!', '영어는 낱말 없이 글자만, 안내도 미국 음성 (' + en.reveal + ' / ' + en.prompt + ')');
   check(en.startedNow && en.listening, '말하기 시작을 누르면 기다림 없이 바로 인식 시작');
-  check(en.wrong && en.right && en.never && en.late, '틀리면 다시, 맞으면 즉시 통과, 세 번이면 통과, 늦은 결과는 무시');
+  check(en.wrong && en.right && en.never && en.late, '틀리면 다시, 맞으면 즉시 통과, 두 번이면 통과, 늦은 결과는 무시');
   check(en.fallback && en.volumePass, '인식이 안 되면 소리 크기 확인으로 이어짐 (' + en.ms + 'ms)');
   check(en.warm && en.released, '마이크 미리 열기 재사용, 끝나면 꺼짐');
 
